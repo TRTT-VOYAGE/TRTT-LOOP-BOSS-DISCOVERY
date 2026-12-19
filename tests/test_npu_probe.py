@@ -185,6 +185,64 @@ class NpuProbeTests(unittest.TestCase):
         self.assertEqual(payload["evidence_summary"]["average_score"], 100)
         self.assertEqual(payload["evidence_summary"]["status_counts"]["PASS"], 1)
 
+    def test_cli_rejects_duplicate_manifest_before_network_probe(self):
+        manifest = {
+            "scope": "public_pilot_only",
+            "repositories": [
+                {"full_name": "TRTT-VOYAGE/Example", "visibility": "public", "archived": False},
+                {"full_name": "trtt-voyage/example", "visibility": "public", "archived": False},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            manifest_path = Path(directory) / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            errors = io.StringIO()
+            with patch.object(sys, "argv", ["npu_probe.py", "--manifest", str(manifest_path)]):
+                with patch.object(npu_probe, "probe") as probe_mock:
+                    with contextlib.redirect_stderr(errors):
+                        exit_code = npu_probe.main()
+            self.assertEqual(exit_code, 2)
+            self.assertIn("duplicates an earlier repository", errors.getvalue())
+            probe_mock.assert_not_called()
+
+    def test_cli_rejects_malformed_repository_name_before_network_probe(self):
+        manifest = {
+            "scope": "public_pilot_only",
+            "repositories": [
+                {"full_name": "TRTT-VOYAGE/private repo", "visibility": "public", "archived": False},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            manifest_path = Path(directory) / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            errors = io.StringIO()
+            with patch.object(sys, "argv", ["npu_probe.py", "--manifest", str(manifest_path)]):
+                with patch.object(npu_probe, "probe") as probe_mock:
+                    with contextlib.redirect_stderr(errors):
+                        exit_code = npu_probe.main()
+            self.assertEqual(exit_code, 2)
+            self.assertIn("valid owner/repository name", errors.getvalue())
+            probe_mock.assert_not_called()
+
+    def test_cli_rejects_private_manifest_entry_before_network_probe(self):
+        manifest = {
+            "scope": "public_pilot_only",
+            "repositories": [
+                {"full_name": "TRTT-VOYAGE/Example", "visibility": "private", "archived": False},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            manifest_path = Path(directory) / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            errors = io.StringIO()
+            with patch.object(sys, "argv", ["npu_probe.py", "--manifest", str(manifest_path)]):
+                with patch.object(npu_probe, "probe") as probe_mock:
+                    with contextlib.redirect_stderr(errors):
+                        exit_code = npu_probe.main()
+            self.assertEqual(exit_code, 2)
+            self.assertIn("visibility must be public", errors.getvalue())
+            probe_mock.assert_not_called()
+
     @patch("urllib.request.urlopen")
     def test_invalid_repository_name_does_not_make_request(self, urlopen):
         result = npu_probe.probe("not-a-canonical-name")

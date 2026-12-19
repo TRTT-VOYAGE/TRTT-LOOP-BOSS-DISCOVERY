@@ -20,15 +20,16 @@ The validator requires:
 It performs no network calls, reads no credentials, and does not inspect
 repository contents. It does not itself execute or authorize the NPU probe.
 
-## Integration boundary
+## CLI integration
 
-This is a separately testable validation module. The existing CLI integration
-is intentionally not changed in this PR, avoiding overlap with the open T-48
-aggregate-report change. A later integration change can call this validator
-from the CLI manifest-loading path.
+T-50 integrates this validator into the CLI manifest-loading path. The probe
+rejects invalid manifests before making any repository or commit API request.
+The CLI reports deterministic validation errors and exits with status 2.
+Duplicate repository names are compared case-insensitively.
 
 ## Tests
 
-`tests/test_npu_manifest.py` covers valid input, malformed root/scope/list,
-duplicate names, malformed repository names, private/archived entries, and
-deterministic multi-error reporting. Tests are offline and synthetic.
+`tests/test_npu_manifest.py` covers the validator contract. The CLI integration
+tests in `tests/test_npu_probe.py` additionally prove that duplicate names,
+malformed repository names, and private entries are rejected before the probe
+can make a network request. Tests use synthetic manifests and mocked probes.

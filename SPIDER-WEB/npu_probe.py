@@ -164,32 +164,33 @@ def _load_evidence_module():
     return module
 
 
+def _load_manifest_validator():
+    """Load the sibling pure-Python public-pilot manifest validator."""
+    validator_path = Path(__file__).with_name("npu_manifest.py")
+    spec = importlib.util.spec_from_file_location("npu_manifest", validator_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("KING-NPU manifest validator could not be loaded")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.validate_public_pilot_manifest
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     args = parser.parse_args()
     try:
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+        validate_manifest = _load_manifest_validator()
+        validation_errors = validate_manifest(manifest)
+        if validation_errors:
+            raise ValueError("; ".join(validation_errors))
         repositories = manifest["repositories"]
-        if manifest.get("scope") != "public_pilot_only":
-            raise ValueError("manifest scope must be public_pilot_only")
-        if not isinstance(repositories, list) or not repositories:
-            raise ValueError("manifest repositories must be a non-empty array")
-        for item in repositories:
-            if not isinstance(item, dict):
-                raise ValueError("each repository record must be an object")
-            if item.get("visibility") != "public":
-                raise ValueError("private records are forbidden in the public NPU probe")
-            if item.get("archived") is not False:
-                raise ValueError("archived records are not eligible for this pilot")
-            if not isinstance(item.get("full_name"), str):
-                raise ValueError("each repository record needs a full_name")
     except (OSError, UnicodeError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
         print(json.dumps({"status": "INVALID_MANIFEST", "error": str(exc)}), file=sys.stderr)
         return 2
 
     results = [probe(item["full_name"]) for item in repositories]
-    evidence_module_path = Path(__file__).with_name("npu_evidence.py")
     evidence_module = _load_evidence_module()
     score_probe_result = evidence_module.score_probe_result
     results = [
