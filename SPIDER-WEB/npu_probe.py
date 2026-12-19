@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import json
 import re
 import sys
@@ -39,6 +40,16 @@ def _api_error(full_name: str, exc: Exception, *, commit: bool = False) -> dict[
         "status": f"{prefix}_READ_ERROR",
         "error_type": type(exc).__name__,
     }
+
+
+def _is_timezone_aware_timestamp(value: Any) -> bool:
+    if not isinstance(value, str) or not value.strip():
+        return False
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return parsed.tzinfo is not None and parsed.utcoffset() is not None
 
 
 def probe(full_name: str) -> dict[str, Any]:
@@ -117,8 +128,8 @@ def probe(full_name: str) -> dict[str, Any]:
     if (
         not isinstance(author, dict)
         or not isinstance(committer, dict)
-        or not isinstance(author.get("date"), str)
-        or not isinstance(committer.get("date"), str)
+        or not _is_timezone_aware_timestamp(author.get("date"))
+        or not _is_timezone_aware_timestamp(committer.get("date"))
     ):
         return {"repository": full_name, "status": "INCOMPLETE_COMMIT_METADATA"}
 

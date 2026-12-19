@@ -128,6 +128,22 @@ class NpuProbeTests(unittest.TestCase):
         self.assertEqual(result["http_status"], 403)
 
     @patch("urllib.request.urlopen")
+    def test_malformed_author_timestamp_is_rejected(self, urlopen):
+        malformed = commit_payload()
+        malformed[0]["commit"]["author"]["date"] = "not-a-timestamp"
+        urlopen.side_effect = [FakeResponse(repository_payload()), FakeResponse(malformed)]
+        result = npu_probe.probe("TRTT-VOYAGE/Example")
+        self.assertEqual(result["status"], "INCOMPLETE_COMMIT_METADATA")
+
+    @patch("urllib.request.urlopen")
+    def test_timezone_naive_committer_timestamp_is_rejected(self, urlopen):
+        malformed = commit_payload()
+        malformed[0]["commit"]["committer"]["date"] = "2026-12-18T10:01:00"
+        urlopen.side_effect = [FakeResponse(repository_payload()), FakeResponse(malformed)]
+        result = npu_probe.probe("TRTT-VOYAGE/Example")
+        self.assertEqual(result["status"], "INCOMPLETE_COMMIT_METADATA")
+
+    @patch("urllib.request.urlopen")
     def test_invalid_repository_name_does_not_make_request(self, urlopen):
         result = npu_probe.probe("not-a-canonical-name")
         self.assertEqual(result["status"], "INVALID_INPUT")
