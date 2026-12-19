@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/npu-probe-report.schema.json",
+  "title": "KING-NPU Probe Report",
+  "description": "Machine-readable contract for the public repository and latest-commit metadata probe report.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "probe",
+    "mode",
+    "repositories_checked",
+    "connected_metadata_only",
+    "failed",
+    "evidence_summary",
+    "runtime_health",
+    "results"
+  ],
+  "properties": {
+    "probe": { "const": "KING-NPU" },
+    "mode": { "const": "READ_ONLY_PUBLIC_REPOSITORY_AND_COMMIT_METADATA" },
+    "repositories_checked": { "type": "integer", "minimum": 0 },
+    "connected_metadata_only": { "type": "integer", "minimum": 0 },
+    "failed": { "type": "integer", "minimum": 0 },
+    "evidence_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repositories_assessed", "average_score", "status_counts", "scope"],
+      "properties": {
+        "repositories_assessed": { "type": "integer", "minimum": 0 },
+        "average_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "status_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["PASS", "INCOMPLETE", "FAIL"],
+          "properties": {
+            "PASS": { "type": "integer", "minimum": 0 },
+            "INCOMPLETE": { "type": "integer", "minimum": 0 },
+            "FAIL": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "scope": { "const": "PUBLIC_REPOSITORY_AND_COMMIT_METADATA_ONLY" }
+      }
+    },
+    "runtime_health": { "const": "NOT_TESTED" },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repository", "status", "evidence"],
+        "properties": {
+          "repository": { "type": "string", "minLength": 3 },
+          "status": { "type": "string", "minLength": 1 },
+          "evidence": { "$ref": "npu-evidence-assessment.schema.json" }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}
