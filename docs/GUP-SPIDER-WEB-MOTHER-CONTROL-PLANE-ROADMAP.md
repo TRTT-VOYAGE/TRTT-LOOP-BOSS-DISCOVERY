@@ -154,7 +154,7 @@ The merge of #56 does not verify branch-protection enforcement, runtime orchestr
 ## 10. Owner decision
 
 **ABU TAHER:** retains ownership, scope and revocation authority. DIAMOND KING validates and merges eligible Trigger-authorized Child PRs after all exact-head and GitHub-required gates pass. Historical Mother #41 remains the parent/reference; no replacement Mother PR is planned. New Child PRs default to current `main`. No deployment occurs without separate authorization.
-**ABU TAHER:** PR #56 is the active Mother and remains open for strict Owner review. Review, amend or reject each linked Child PR individually. Every Child PR must target `docs/diamond-king-ops-inauguration-20261219` and link to #56. The Owner personally merges every PR; the assistant never approves or merges. Meaningful commits are not subject to an arbitrary three-commit cap. C-09 and C-10 remain blocked until separate governance authorization. No deployment occurs without separate authorization.
+**Historical note — superseded:** This paragraph described the pre-merge state of PR #56 and the former Owner-only review/merge process. PR #56 is now merged; new Child PRs link to #56 and target current `main`. The current delegated PR lifecycle addendum above governs routine validation and eligible merge execution.
 **ABU TAHER:** PR #56 is merged and remains the historical Mother anchor for the DIAMOND KING OPS / Discovery Hub foundation. New Child PRs link to #56 and target current `main`, with the exact base SHA recorded. DIAMOND KING handles routine PR validation and eligible merge under the active delegation; configured human reviews remain mandatory. No deployment occurs without separate authorization.
 
 
