@@ -42,3 +42,12 @@ configured manifest without making any GitHub API requests. The command emits
 `VALID_MANIFEST` with `VALIDATE_ONLY_NO_NETWORK` mode and keeps runtime health
 explicitly `NOT_TESTED`. Invalid manifests retain the existing non-zero
 validation exit code.
+
+
+## Local JSON report output
+
+Use `--output PATH` to write the JSON report to an explicitly selected local
+file instead of standard output. The CLI emits a small `REPORT_WRITTEN` receipt
+on standard output. File-write failures return exit code 3 and a
+`REPORT_WRITE_ERROR` diagnostic. The same output option applies to
+`--validate-only`; it does not add network activity.
