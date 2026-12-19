@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/npu-public-pilot-manifest.schema.json",
+  "title": "KING-NPU Public Pilot Manifest",
+  "description": "Structural contract for the explicitly scoped public-only KING-NPU pilot manifest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "manifest_id",
+    "owner",
+    "observed_on",
+    "scope",
+    "privacy_note",
+    "repositories"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^TRTT-SPIDER-WEB-PUBLIC-PILOT-[0-9]{8}$"
+    },
+    "owner": {
+      "const": "TRTT-VOYAGE"
+    },
+    "observed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "scope": {
+      "const": "public_pilot_only"
+    },
+    "privacy_note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "full_name",
+          "repository_id",
+          "visibility",
+          "default_branch",
+          "archived"
+        ],
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+          },
+          "repository_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "visibility": {
+            "const": "public"
+          },
+          "default_branch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "archived": {
+            "const": false
+          }
+        }
+      }
+    }
+  }
+}
