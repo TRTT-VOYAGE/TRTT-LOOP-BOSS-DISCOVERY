@@ -33,3 +33,12 @@ Duplicate repository names are compared case-insensitively.
 tests in `tests/test_npu_probe.py` additionally prove that duplicate names,
 malformed repository names, and private entries are rejected before the probe
 can make a network request. Tests use synthetic manifests and mocked probes.
+
+
+## Offline validation command
+
+Run `python SPIDER-WEB/npu_probe.py --validate-only` to validate the
+configured manifest without making any GitHub API requests. The command emits
+`VALID_MANIFEST` with `VALIDATE_ONLY_NO_NETWORK` mode and keeps runtime health
+explicitly `NOT_TESTED`. Invalid manifests retain the existing non-zero
+validation exit code.
