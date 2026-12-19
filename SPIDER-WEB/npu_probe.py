@@ -178,6 +178,11 @@ def _load_manifest_validator():
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument(
+        "--validate-only",
+        action="store_true",
+        help="validate the public pilot manifest without making network requests",
+    )
     args = parser.parse_args()
     try:
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
@@ -189,6 +194,17 @@ def main() -> int:
     except (OSError, UnicodeError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
         print(json.dumps({"status": "INVALID_MANIFEST", "error": str(exc)}), file=sys.stderr)
         return 2
+
+    if args.validate_only:
+        print(json.dumps({
+            "probe": "KING-NPU",
+            "status": "VALID_MANIFEST",
+            "mode": "VALIDATE_ONLY_NO_NETWORK",
+            "repositories_checked": len(repositories),
+            "scope": "PUBLIC_PILOT_ONLY",
+            "runtime_health": "NOT_TESTED",
+        }, indent=2, sort_keys=True))
+        return 0
 
     results = [probe(item["full_name"]) for item in repositories]
     evidence_module = _load_evidence_module()

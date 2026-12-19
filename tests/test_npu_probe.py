@@ -185,6 +185,33 @@ class NpuProbeTests(unittest.TestCase):
         self.assertEqual(payload["evidence_summary"]["average_score"], 100)
         self.assertEqual(payload["evidence_summary"]["status_counts"]["PASS"], 1)
 
+    def test_validate_only_reports_valid_manifest_without_network(self):
+        manifest = {
+            "scope": "public_pilot_only",
+            "repositories": [{
+                "full_name": "TRTT-VOYAGE/Example",
+                "visibility": "public",
+                "archived": False,
+            }],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            manifest_path = Path(directory) / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            output = io.StringIO()
+            with patch.object(sys, "argv", [
+                "npu_probe.py", "--manifest", str(manifest_path), "--validate-only"
+            ]):
+                with patch.object(npu_probe, "probe") as probe_mock:
+                    with contextlib.redirect_stdout(output):
+                        exit_code = npu_probe.main()
+            payload = json.loads(output.getvalue())
+            self.assertEqual(exit_code, 0)
+            self.assertEqual(payload["status"], "VALID_MANIFEST")
+            self.assertEqual(payload["mode"], "VALIDATE_ONLY_NO_NETWORK")
+            self.assertEqual(payload["repositories_checked"], 1)
+            self.assertEqual(payload["runtime_health"], "NOT_TESTED")
+            probe_mock.assert_not_called()
+
     def test_cli_rejects_duplicate_manifest_before_network_probe(self):
         manifest = {
             "scope": "public_pilot_only",
