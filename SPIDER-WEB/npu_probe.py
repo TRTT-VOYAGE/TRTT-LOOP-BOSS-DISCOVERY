@@ -189,11 +189,20 @@ def main() -> int:
         return 2
 
     results = [probe(item["full_name"]) for item in repositories]
+    evidence_module_path = Path(__file__).with_name("npu_evidence.py")
     score_probe_result = _load_evidence_scorer()
+    spec = importlib.util.spec_from_file_location("npu_evidence_summary", evidence_module_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("KING-NPU evidence summary could not be loaded")
+    evidence_module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(evidence_module)
     results = [
         {**item, "evidence": score_probe_result(item)}
         for item in results
     ]
+    evidence_summary = evidence_module.summarize_evidence_assessments(
+        [item["evidence"] for item in results]
+    )
     passed = sum(item.get("status") == "CONNECTED_METADATA_ONLY" for item in results)
     print(json.dumps({
         "probe": "KING-NPU",
@@ -201,6 +210,7 @@ def main() -> int:
         "repositories_checked": len(results),
         "connected_metadata_only": passed,
         "failed": len(results) - passed,
+        "evidence_summary": evidence_summary,
         "runtime_health": "NOT_TESTED",
         "results": results,
     }, indent=2, sort_keys=True))
