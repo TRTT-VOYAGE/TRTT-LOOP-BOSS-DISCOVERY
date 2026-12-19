@@ -33,7 +33,7 @@ The script uses unauthenticated public GET requests only. It does not clone, pus
 
 ## Verification status
 
-- Source change: implemented on the T-43 feature branch; read-back pending.
+- Source change: implemented on the T-43 feature branch; GitHub read-back PASS for all four changed files.
 - Offline synthetic tests: authored; **NOT RUN — OWNER INSTRUCTION**.
 - CI/workflows: **NOT RUN — OWNER INSTRUCTION**.
 - Live API execution of the revised script: **NOT RUN**.
