@@ -185,6 +185,48 @@ class NpuProbeTests(unittest.TestCase):
         self.assertEqual(payload["evidence_summary"]["average_score"], 100)
         self.assertEqual(payload["evidence_summary"]["status_counts"]["PASS"], 1)
 
+    def test_cli_writes_json_report_to_requested_file(self):
+        manifest = {
+            "scope": "public_pilot_only",
+            "repositories": [{
+                "full_name": "TRTT-VOYAGE/Example",
+                "visibility": "public",
+                "archived": False,
+            }],
+        }
+        successful_probe = {
+            "repository": "TRTT-VOYAGE/Example",
+            "repository_id": 12345,
+            "visibility": "public",
+            "default_branch": "main",
+            "archived": False,
+            "latest_commit_sha": "a" * 40,
+            "latest_commit_authored_at": "2026-12-19T10:00:00Z",
+            "latest_commit_committed_at": "2026-12-19T10:01:00+00:00",
+            "status": "CONNECTED_METADATA_ONLY",
+            "repository_http_status": 200,
+            "commits_http_status": 200,
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            manifest_path = Path(directory) / "manifest.json"
+            output_path = Path(directory) / "report.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            output = io.StringIO()
+            with patch.object(sys, "argv", [
+                "npu_probe.py", "--manifest", str(manifest_path),
+                "--output", str(output_path),
+            ]):
+                with patch.object(npu_probe, "probe", return_value=successful_probe):
+                    with contextlib.redirect_stdout(output):
+                        exit_code = npu_probe.main()
+            report = json.loads(output_path.read_text(encoding="utf-8"))
+            receipt = json.loads(output.getvalue())
+            self.assertEqual(exit_code, 0)
+            self.assertEqual(report["repositories_checked"], 1)
+            self.assertEqual(report["runtime_health"], "NOT_TESTED")
+            self.assertEqual(receipt["status"], "REPORT_WRITTEN")
+            self.assertEqual(receipt["output_path"], str(output_path))
+
     def test_validate_only_reports_valid_manifest_without_network(self):
         manifest = {
             "scope": "public_pilot_only",
