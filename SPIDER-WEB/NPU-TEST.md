@@ -2,43 +2,26 @@
 
 **Owner:** ABU TAHER — ASHES KING  
 **Observed:** 2026-12-19 UTC  
-**Purpose:** demonstrate read-only GitHub repository metadata connectivity and evidence triage for five public repositories.
+**Purpose:** document read-only GitHub repository metadata connectivity and evidence triage for five public repositories.
 
 ## Terminology
 
 The canonical DR-DK architecture calls this role **KING-NPU**: fast evidence triage, pattern checks, contradiction detection and next-check recommendations. It is a conceptual reasoning/triage role—not dedicated NPU hardware, a network accelerator or an autonomous approval authority.
 
-## Test method
+## Probe contract
 
-For each pilot repository, a read-only GitHub REST API request was made to:
+The repeatable probe performs two separate read-only GitHub REST API requests per repository:
 
-`GET https://api.github.com/repos/{owner}/{repo}`
+1. `GET /repos/{owner}/{repo}` — validates canonical identity, stable repository ID, public visibility, non-archived status, default branch and language metadata.
+2. `GET /repos/{owner}/{repo}/commits?per_page=1` — validates a latest-commit record, full commit SHA, author/committer metadata and timestamps.
 
-A separate read-only request fetched the latest commit:
+A repository is labelled `CONNECTED_METADATA_ONLY` only when both responses are structurally valid. HTTP/API failures, malformed responses, private repositories, archived repositories and incomplete commit metadata receive distinct non-PASS states.
 
-`GET https://api.github.com/repos/{owner}/{repo}/commits?per_page=1`
+## Five-repository pilot
 
-The connected GitHub integration returned valid JSON for all five requests of each type. The evidence is limited to repository metadata access; it does not test clone, push, Actions, application HTTP, production runtime or cross-repository writes.
+The public-only manifest is `SPIDER-WEB/pilot-manifest.json`. It contains the same five public repository identities documented in the historical pilot inventory. Private repository identifiers and metadata must never be added.
 
-## Results
-
-| Repository | Metadata GET | Latest commit GET | Evidence triage |
-|---|---|---|---|
-| ABU-TAHER | PASS | PASS | CONNECTED_METADATA_ONLY |
-| Publishing Website | PASS | PASS | CONNECTED_METADATA_ONLY |
-| TRTT-CLIENTFLOW | PASS | PASS | CONNECTED_METADATA_ONLY |
-| DR-DK-SOVEREIGN-AI-OS | PASS | PASS | CONNECTED_METADATA_ONLY |
-| Discovery Hub | PASS | PASS | CONNECTED_METADATA_ONLY |
-
-**Pilot result: 5/5 metadata connections returned valid repository and commit records.**
-
-## KING-NPU triage rules
-
-1. Confirm repository identity and stable GitHub repository ID.
-2. Confirm `visibility=public` and `archived=false` for this public pilot.
-3. Confirm default branch, primary language and latest commit metadata exist.
-4. Keep metadata connectivity separate from application/runtime health.
-5. Mark technical dependency relationships NOT_VERIFIED unless source/configuration evidence proves them.
+Historical connected GitHub integration evidence reported valid repository and latest-commit JSON for all five pilot repositories on 2026-12-19. That historical evidence is not a claim that this revised Python probe has been executed.
 
 ## Repeat the probe
 
@@ -46,11 +29,13 @@ The connected GitHub integration returned valid JSON for all five requests of ea
 python3 SPIDER-WEB/npu_probe.py --manifest SPIDER-WEB/pilot-manifest.json
 ```
 
-The script performs read-only public GitHub API requests. It does not require a token for public repositories and does not write to any target repository.
+The script uses unauthenticated public GET requests only. It does not clone, push, dispatch workflows, write to GitHub, inspect private repositories or test application/runtime health.
 
-## Limits
+## Verification status
 
-- Script execution in the authoring environment: **NOT RUN**.
-- Live API readback through the connected GitHub integration: **PASS, 5/5**.
-- Clone/push permissions, Actions, website uptime, deployment and product runtime: **NOT TESTED**.
-- Private repositories are excluded. Never add private repository identifiers to the public pilot manifest.
+- Source change: implemented on the T-43 feature branch; GitHub read-back PASS for all four changed files.
+- Offline synthetic tests: authored; **NOT RUN — OWNER INSTRUCTION**.
+- CI/workflows: **NOT RUN — OWNER INSTRUCTION**.
+- Live API execution of the revised script: **NOT RUN**.
+- Application/runtime health, deployment, clone/push and cross-repository writes: **NOT TESTED**.
+- KING-NPU remains a metadata evidence-triage role, not hardware or autonomous approval authority.
