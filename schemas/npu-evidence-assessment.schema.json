@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/npu-evidence-assessment.schema.json",
+  "title": "KING-NPU Evidence Assessment",
+  "description": "Structural contract for a single public repository and latest-commit metadata evidence assessment. This is not runtime or deployment health.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_score",
+    "evidence_status",
+    "checks_passed",
+    "checks_total",
+    "failed_checks",
+    "scope"
+  ],
+  "properties": {
+    "evidence_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 10
+    },
+    "evidence_status": {
+      "type": "string",
+      "enum": ["PASS", "INCOMPLETE", "FAIL"]
+    },
+    "checks_passed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "checks_total": {
+      "const": 10
+    },
+    "failed_checks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "probe_status",
+          "repository_identity",
+          "repository_id",
+          "public_visibility",
+          "not_archived",
+          "default_branch",
+          "latest_commit_sha",
+          "author_timestamp",
+          "committer_timestamp",
+          "both_api_responses_http_200",
+          "probe_result_object"
+        ]
+      }
+    },
+    "scope": {
+      "const": "PUBLIC_REPOSITORY_AND_COMMIT_METADATA_ONLY"
+    }
+  }
+}
