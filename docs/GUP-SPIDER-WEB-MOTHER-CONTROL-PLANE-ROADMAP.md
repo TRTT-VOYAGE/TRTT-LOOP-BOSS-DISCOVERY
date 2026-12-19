@@ -9,6 +9,11 @@
 
 > **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 
+
+## Current delegated PR lifecycle addendum — 2026-12-19
+
+This addendum supersedes older Owner-personal-review/merge wording in this roadmap where it conflicts with the merged TheRules Spider-NUP and delegated GitOps policies. ABU TAHER remains the human Owner and retains task scope, repository scope and revocation authority. DIAMOND KING performs routine Trigger-authorized implementation, exact-head review, checks, in-scope failure repair, re-check and eligible merge without repeated per-PR Owner prompts. The AI never self-approves. Configured human reviews, required checks, branch protection, rulesets and actual GitHub permissions remain mandatory. A failed or pending gate means no merge; repair only within scope and revalidate the new exact head. If a required human approval or permission is unavailable, mark the PR BLOCKED/WAITING. GUP remains PLAN_ONLY, and deployments, releases, crawler/network execution and production actions remain separately authorized.
+
 ## 1. Purpose
 
 This document records the Mother/Child lineage for the Discovery Hub's Spider Web / GUP evolution. Historical Mother PR #41 has been merged into `main`; it remains the canonical historical parent/reference, not an open integration PR. Per Owner direction, no replacement Mother PR is to be opened. New, independently reviewable Child PRs continue from current `main` unless ABU TAHER explicitly approves another existing base branch.
@@ -54,7 +59,7 @@ These are existing repository assets, not proof of a deployed autonomous service
 3. Every subsequent implementation or documentation PR is a genuine Child PR linked to historical Mother #41; it must have one bounded task, one repository and one feature branch.
 4. Because #41 is merged, the default Child PR base is the current `main` branch. Use another existing branch only when ABU TAHER explicitly approves that exact base; do not assume an inactive Mother branch is the base.
 5. A Child PR must identify historical parent Mother #41, exact scope, changed files, dependencies, tests, evidence, risks and rollback/recovery notes.
-6. **ABU TAHER personally merges every Child PR.** The assistant prepares changes only and never merges. A general approval does not authorize a different scope or repository.
+6. DIAMOND KING executes eligible Trigger-authorized merges under the active TheRules delegation after exact-head checks pass, configured human reviews are satisfied, and GitHub permissions allow it. It never self-approves or bypasses a control.
 7. After a Child PR is merged into `main`, re-read the resulting commit and inspect the exact diff and metadata. Run tests or workflows only when a later, explicit governance authorization permits them; otherwise record `NOT RUN — OWNER INSTRUCTION`.
 8. Use as many meaningful commits as the bounded task requires. No arbitrary three-commit ceiling applies; never amend, force-push or rewrite history to conceal changes.
 9. Child PR merge is not production release, deployment or authorization to write to another repository.
@@ -64,9 +69,9 @@ These are existing repository assets, not proof of a deployed autonomous service
 4. Each Child PR has one bounded outcome, one repository and one feature branch. Its body records parent #56, exact scope, changed files, dependencies, acceptance criteria, risks, evidence and recovery notes.
 5. A Child PR merge into the #56 branch is integration only; it is not production release, deployment or authorization to write to another repository.
 6. Use as many meaningful commits as the bounded task requires. There is no arbitrary three-commit ceiling. Never amend, force-push or rewrite history to conceal changes.
-7. ABU TAHER personally reviews and merges every Child PR and the Mother PR. The assistant never approves or merges. Approval of one PR does not authorize another scope.
+7. DIAMOND KING executes eligible Trigger-authorized merges under the active TheRules delegation after exact-head checks pass, configured human reviews are satisfied, and GitHub permissions allow it. It never self-approves or bypasses a control.
 8. If a Child branch is based on the wrong or diverged history, do not silently retarget it. Rebuild a fresh branch from the exact Mother base and port only the relevant, reviewed changes.
-9. After a Child PR is merged into the Mother branch, re-read the resulting commit and inspect the exact diff and metadata. Tests/workflows remain subject to explicit governance authorization; do not treat automatic workflow success as authorization for future runs.
+9. After a Child PR is merged into the Mother branch, re-read the resulting commit and inspect the exact diff and metadata. Trigger-authorized repository tests/workflows may run on the exact PR head; do not treat one workflow result as evidence for another SHA or as permission for deployment/runtime actions.
 10. The Owner alone decides when the integrated Mother proposal is ready for `main`.
 1. PR #41 is the historical Mother for the earlier GUP C-01…C-08 lineage and is merged into `main`.
 2. PR #56 was designated Mother for the DIAMOND KING OPS / Discovery Hub foundation and is now merged into `main` at `492cb824e9531156c0601017a07cd4af7dba98a7`.
@@ -75,10 +80,10 @@ These are existing repository assets, not proof of a deployed autonomous service
 5. Each Child PR has one bounded outcome, one repository and one feature branch. Its body records parent #56, exact scope, changed files, dependencies, acceptance criteria, risks, evidence and recovery notes.
 6. A Child PR merge into `main` is integration into the default branch; it is not, by itself, production deployment, release or authorization to write to another repository.
 7. Use as many meaningful commits as the bounded task requires. There is no arbitrary three-commit ceiling. Never amend, force-push or rewrite history to conceal changes.
-8. ABU TAHER personally reviews and merges every Child PR. The assistant never approves or merges. Approval of one PR does not authorize another scope.
+8. DIAMOND KING executes eligible Trigger-authorized merges under the active TheRules delegation after exact-head checks pass, configured human reviews are satisfied, and GitHub permissions allow it. It never self-approves or bypasses a control.
 9. If a Child branch is based on the wrong or diverged history, do not silently retarget it. Rebuild a fresh branch from current `main` and port only the relevant, reviewed changes.
 10. PR creation can automatically trigger the repository's configured Actions. Before opening a PR, obtain explicit Owner authorization for the exact automatic checks that will run. Do not dispatch, disable or modify workflows under this roadmap correction.
-11. Tests, benchmarks, CI/workflows, crawler/network requests and runtime actions remain blocked unless separately authorized. Automatic workflow success on an earlier PR is evidence for that exact SHA only; it is not standing authorization for future runs.
+11. Trigger-authorized CI/workflows may validate the exact PR head. Benchmarks, crawler/network requests, GUP dispatch, runtime actions and deployments remain separately gated. A workflow result is evidence only for its exact SHA.
 
 **Scope of delegation:** These rules govern this Discovery Hub program. They do not override TheRules' current repository-level restrictions or grant write/merge authority in other repositories. A Child PR outside this repository remains `BLOCKED / OWNER DECISION REQUIRED` until TheRules is explicitly updated and the Owner merges that policy change.
 
@@ -111,7 +116,7 @@ Every Child PR must include:
 - **Security and privacy:** no credentials, tokens, private repository identifiers, personal data or unauthorized content.
 - **Licensing and provenance:** preserve upstream licenses; include only material with valid redistribution rights.
 - **Failure handling:** rollback/recovery approach that does not force-push, rewrite history or delete branches.
-- **Approval:** ABU TAHER personally reviews and merges the exact PR. The assistant never merges any PR.
+- **Approval/merge:** DIAMOND KING performs routine exact-head validation and eligible merge under delegated authority; any configured required human review remains mandatory and cannot be supplied by the AI.
 - **Commits:** use the number of meaningful commits needed for the bounded task; no arbitrary three-commit cap. Never rewrite history.
 - **Commits:** use the number of meaningful commits needed for the bounded task; no arbitrary three-commit ceiling. Never rewrite history.
 
@@ -148,9 +153,9 @@ The merge of #56 does not verify branch-protection enforcement, runtime orchestr
 
 ## 10. Owner decision
 
-**ABU TAHER:** review, amend or reject each Child PR. Historical Mother #41 is merged and remains the parent/reference; no replacement Mother PR is planned. New Child PRs default to current `main`. ABU TAHER personally merges all PRs; the assistant never merges. Meaningful commits are not subject to an arbitrary three-commit cap. C-09 and C-10 remain blocked until separate governance authorization. No deployment occurs without separate authorization.
+**ABU TAHER:** retains ownership, scope and revocation authority. DIAMOND KING validates and merges eligible Trigger-authorized Child PRs after all exact-head and GitHub-required gates pass. Historical Mother #41 remains the parent/reference; no replacement Mother PR is planned. New Child PRs default to current `main`. No deployment occurs without separate authorization.
 **ABU TAHER:** PR #56 is the active Mother and remains open for strict Owner review. Review, amend or reject each linked Child PR individually. Every Child PR must target `docs/diamond-king-ops-inauguration-20261219` and link to #56. The Owner personally merges every PR; the assistant never approves or merges. Meaningful commits are not subject to an arbitrary three-commit cap. C-09 and C-10 remain blocked until separate governance authorization. No deployment occurs without separate authorization.
-**ABU TAHER:** PR #56 is merged and remains the historical Mother anchor for the DIAMOND KING OPS / Discovery Hub foundation. Review and merge each linked Child PR individually. New Child PRs must link to #56 and target current `main`, with the exact base SHA recorded. The Owner personally merges every PR; the assistant never approves or merges. Meaningful commits are not subject to an arbitrary three-commit cap. C-09 and C-10 remain blocked until separate governance authorization. No deployment occurs without separate authorization.
+**ABU TAHER:** PR #56 is merged and remains the historical Mother anchor for the DIAMOND KING OPS / Discovery Hub foundation. New Child PRs link to #56 and target current `main`, with the exact base SHA recorded. DIAMOND KING handles routine PR validation and eligible merge under the active delegation; configured human reviews remain mandatory. No deployment occurs without separate authorization.
 
 
 
