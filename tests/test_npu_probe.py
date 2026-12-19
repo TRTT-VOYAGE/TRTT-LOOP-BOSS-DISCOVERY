@@ -1,5 +1,9 @@
 """Offline synthetic tests for the KING-NPU metadata probe."""
+import contextlib
+import io
 import json
+import sys
+import tempfile
 import urllib.error
 import unittest
 from unittest.mock import patch
@@ -142,6 +146,41 @@ class NpuProbeTests(unittest.TestCase):
         urlopen.side_effect = [FakeResponse(repository_payload()), FakeResponse(malformed)]
         result = npu_probe.probe("TRTT-VOYAGE/Example")
         self.assertEqual(result["status"], "INCOMPLETE_COMMIT_METADATA")
+
+    def test_cli_output_includes_deterministic_evidence_assessment(self):
+        manifest = {
+            "scope": "public_pilot_only",
+            "repositories": [{
+                "full_name": "TRTT-VOYAGE/Example",
+                "visibility": "public",
+                "archived": False,
+            }],
+        }
+        successful_probe = {
+            "repository": "TRTT-VOYAGE/Example",
+            "repository_id": 12345,
+            "visibility": "public",
+            "default_branch": "main",
+            "archived": False,
+            "latest_commit_sha": "a" * 40,
+            "latest_commit_authored_at": "2026-12-19T10:00:00Z",
+            "latest_commit_committed_at": "2026-12-19T10:01:00+00:00",
+            "status": "CONNECTED_METADATA_ONLY",
+            "repository_http_status": 200,
+            "commits_http_status": 200,
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            manifest_path = Path(directory) / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            output = io.StringIO()
+            with patch.object(sys, "argv", ["npu_probe.py", "--manifest", str(manifest_path)]):
+                with patch.object(npu_probe, "probe", return_value=successful_probe):
+                    with contextlib.redirect_stdout(output):
+                        exit_code = npu_probe.main()
+        payload = json.loads(output.getvalue())
+        self.assertEqual(exit_code, 0)
+        self.assertEqual(payload["results"][0]["evidence"]["evidence_score"], 100)
+        self.assertEqual(payload["results"][0]["evidence"]["evidence_status"], "PASS")
 
     @patch("urllib.request.urlopen")
     def test_invalid_repository_name_does_not_make_request(self, urlopen):
