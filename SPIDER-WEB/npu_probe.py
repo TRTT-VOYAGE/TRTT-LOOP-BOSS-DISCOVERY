@@ -175,9 +175,36 @@ def _load_manifest_validator():
     return module.validate_public_pilot_manifest
 
 
+def _emit_json_report(payload: dict[str, Any], output_path: Path | None) -> int:
+    """Emit JSON to stdout or write it to an explicitly selected local path."""
+    serialized = json.dumps(payload, indent=2, sort_keys=True)
+    if output_path is None:
+        print(serialized)
+        return 0
+    try:
+        output_path.write_text(serialized + "\n", encoding="utf-8")
+    except OSError as exc:
+        print(json.dumps({
+            "status": "REPORT_WRITE_ERROR",
+            "error_type": type(exc).__name__,
+        }), file=sys.stderr)
+        return 3
+    print(json.dumps({
+        "status": "REPORT_WRITTEN",
+        "output_path": str(output_path),
+        "runtime_health": "NOT_TESTED",
+    }, sort_keys=True))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="write the JSON report to this local file instead of stdout",
+    )
     parser.add_argument(
         "--validate-only",
         action="store_true",
@@ -196,15 +223,14 @@ def main() -> int:
         return 2
 
     if args.validate_only:
-        print(json.dumps({
+        return _emit_json_report({
             "probe": "KING-NPU",
             "status": "VALID_MANIFEST",
             "mode": "VALIDATE_ONLY_NO_NETWORK",
             "repositories_checked": len(repositories),
             "scope": "PUBLIC_PILOT_ONLY",
             "runtime_health": "NOT_TESTED",
-        }, indent=2, sort_keys=True))
-        return 0
+        }, args.output)
 
     results = [probe(item["full_name"]) for item in repositories]
     evidence_module = _load_evidence_module()
@@ -217,7 +243,7 @@ def main() -> int:
         [item["evidence"] for item in results]
     )
     passed = sum(item.get("status") == "CONNECTED_METADATA_ONLY" for item in results)
-    print(json.dumps({
+    report = {
         "probe": "KING-NPU",
         "mode": "READ_ONLY_PUBLIC_REPOSITORY_AND_COMMIT_METADATA",
         "repositories_checked": len(results),
@@ -226,7 +252,10 @@ def main() -> int:
         "evidence_summary": evidence_summary,
         "runtime_health": "NOT_TESTED",
         "results": results,
-    }, indent=2, sort_keys=True))
+    }
+    write_status = _emit_json_report(report, args.output)
+    if write_status != 0:
+        return write_status
     return 0 if passed == len(results) else 1
 
 
