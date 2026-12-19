@@ -58,6 +58,12 @@ def probe(full_name: str) -> dict[str, Any]:
             UnicodeError, json.JSONDecodeError) as exc:
         return _api_error(full_name, exc)
 
+    if repository_http_status != 200:
+        return {
+            "repository": full_name,
+            "status": "REPOSITORY_UNEXPECTED_HTTP_STATUS",
+            "http_status": repository_http_status,
+        }
     if not isinstance(repository, dict):
         return {"repository": full_name, "status": "MALFORMED_REPOSITORY_RESPONSE"}
     actual_name = repository.get("full_name")
@@ -87,6 +93,12 @@ def probe(full_name: str) -> dict[str, Any]:
             UnicodeError, json.JSONDecodeError) as exc:
         return _api_error(full_name, exc, commit=True)
 
+    if commits_http_status != 200:
+        return {
+            "repository": full_name,
+            "status": "COMMIT_UNEXPECTED_HTTP_STATUS",
+            "http_status": commits_http_status,
+        }
     if not isinstance(commits, list) or not commits:
         return {"repository": full_name, "status": "LATEST_COMMIT_MISSING"}
     latest = commits[0]
