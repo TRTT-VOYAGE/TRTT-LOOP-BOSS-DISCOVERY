@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 from datetime import datetime
 import json
 import re
@@ -152,6 +153,17 @@ def probe(full_name: str) -> dict[str, Any]:
     }
 
 
+def _load_evidence_scorer():
+    """Load the sibling pure-Python scorer without requiring a package install."""
+    scorer_path = Path(__file__).with_name("npu_evidence.py")
+    spec = importlib.util.spec_from_file_location("npu_evidence", scorer_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("KING-NPU evidence scorer could not be loaded")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.score_probe_result
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
@@ -177,6 +189,11 @@ def main() -> int:
         return 2
 
     results = [probe(item["full_name"]) for item in repositories]
+    score_probe_result = _load_evidence_scorer()
+    results = [
+        {**item, "evidence": score_probe_result(item)}
+        for item in results
+    ]
     passed = sum(item.get("status") == "CONNECTED_METADATA_ONLY" for item in results)
     print(json.dumps({
         "probe": "KING-NPU",
