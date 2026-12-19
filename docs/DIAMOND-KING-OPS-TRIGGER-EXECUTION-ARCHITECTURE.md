@@ -33,7 +33,7 @@ The first 20 trigger definitions establish the operating contract. They are work
 | T-13 | Local validation | Relevant deterministic tests and exact command/results recorded |
 | T-14 | Security and regression review | Changed-surface review, negative cases and regression evidence |
 | T-15 | PR preparation | One focused PR with diff summary, dependencies, evidence and limitations |
-| T-16 | Owner review gate | Wait for the Owner; no AI self-approval |
+| T-16 | Delegated AI quality gate | DIAMOND KING reviews exact diff/evidence; no AI self-approval; satisfy any required human review |
 | T-17 | Merge-readiness check | Required checks, review state, base/head and mergeability re-read |
 | T-18 | Post-merge verification | Verify the exact merged commit and the resulting behavior; deployment only if separately authorized |
 | T-19 | Audit and learning record | Append-only result, evidence links, status and next safe action |
@@ -93,7 +93,7 @@ A Child PR is eligible to be described as implementation-complete only when its 
 4. Security and privacy review appropriate to the change.
 5. Dependency and compatibility evidence.
 6. CI result for the exact head commit, where CI is authorized and available.
-7. Owner review and merge; no assistant merge.
+7. Delegated merge by DIAMOND KING only after exact-head checks pass, required human reviews are satisfied, and GitHub permissions permit it; no AI self-approval.
 8. Post-merge read-back and behavior verification against the resulting commit.
 9. Deployment/runtime verification only when separately authorized and actually performed.
 
@@ -111,7 +111,7 @@ If any item is absent, label it accurately (for example NOT TESTED, NOT VERIFIED
 8. Verify merged behavior before marking a capability operational.
 9. Expand coverage only when the previous package has evidence and no unresolved blocker.
 
-Do not create a giant cross-repository PR. Do not create a PR for every logical trigger. Group coherent changes within the repository that owns the code, while preserving the Owner's review and merge authority.
+Do not create a giant cross-repository PR. Do not create a PR for every logical trigger. Group coherent changes within the repository that owns the code, while preserving the Owner's scope, ownership and revocation authority and following the delegated exact-head merge gate.
 
 ## 7. Current evidence status for this PR
 
@@ -126,8 +126,13 @@ Do not create a giant cross-repository PR. Do not create a PR for every logical 
 | Runtime orchestration / autonomous execution | NOT IMPLEMENTED by this document |
 | Tests and workflows for this documentation change | NOT RUN under the currently recorded Hub operating boundary |
 
+
+## 8.1 Delegated PR lifecycle — current operating rule (2026-12-19)
+
+The Owner has delegated routine Trigger-authorized PR lifecycle execution to DIAMOND KING. The Owner does not need to manually review or merge every routine PR. DIAMOND KING must inspect the exact current head, run configured authorized checks, diagnose failures, make only in-scope fixes, rerun checks, and merge only when all required checks pass, all configured human reviews are satisfied, the PR is open/non-draft/mergeable and GitHub permissions permit the merge. The AI never self-approves or bypasses platform controls. If a human review or permission is required and unavailable, the PR remains BLOCKED/WAITING. Record exact head, check results, merge actor and merge commit. A merge does not prove deployment or runtime health.
+
 ## 8. Non-negotiable authority
 
-ABU TAHER is the human Owner and retains final scope, approval and merge authority. DIAMOND KING is an AI collaborator. This architecture grants no independent authority, credentials, self-approval, merge capability or production permission.
+ABU TAHER is the human Owner and retains final ownership, task scope and revocation authority. Under the active merged TheRules delegation, DIAMOND KING performs routine Trigger-authorized PR validation, failure repair, re-check and eligible merge. DIAMOND KING never self-approves or bypasses configured human reviews, required checks, branch protection, rulesets or GitHub permissions. This architecture grants no independent credentials or production/deployment permission.
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
