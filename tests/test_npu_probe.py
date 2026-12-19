@@ -1,7 +1,4 @@
-"""Offline synthetic tests for the KING-NPU metadata probe.
-
-These tests are authored but intentionally NOT RUN under the active Owner instruction.
-"""
+"""Offline synthetic tests for the KING-NPU metadata probe."""
 import json
 import urllib.error
 import unittest
@@ -69,6 +66,14 @@ class NpuProbeTests(unittest.TestCase):
         self.assertIn("/commits?per_page=1", urlopen.call_args_list[1].args[0].full_url)
 
     @patch("urllib.request.urlopen")
+    def test_non_200_repository_response_is_rejected(self, urlopen):
+        urlopen.return_value = FakeResponse(repository_payload(), status=202)
+        result = npu_probe.probe("TRTT-VOYAGE/Example")
+        self.assertEqual(result["status"], "REPOSITORY_UNEXPECTED_HTTP_STATUS")
+        self.assertEqual(result["http_status"], 202)
+        self.assertEqual(urlopen.call_count, 1)
+
+    @patch("urllib.request.urlopen")
     def test_private_repository_is_rejected_before_commit_request(self, urlopen):
         urlopen.return_value = FakeResponse(repository_payload(private=True))
         result = npu_probe.probe("TRTT-VOYAGE/Example")
@@ -101,6 +106,16 @@ class NpuProbeTests(unittest.TestCase):
         urlopen.side_effect = [FakeResponse(repository_payload()), FakeResponse(malformed)]
         result = npu_probe.probe("TRTT-VOYAGE/Example")
         self.assertEqual(result["status"], "INCOMPLETE_COMMIT_METADATA")
+
+    @patch("urllib.request.urlopen")
+    def test_non_200_commit_response_is_rejected(self, urlopen):
+        urlopen.side_effect = [
+            FakeResponse(repository_payload()),
+            FakeResponse(commit_payload(), status=206),
+        ]
+        result = npu_probe.probe("TRTT-VOYAGE/Example")
+        self.assertEqual(result["status"], "COMMIT_UNEXPECTED_HTTP_STATUS")
+        self.assertEqual(result["http_status"], 206)
 
     @patch("urllib.request.urlopen")
     def test_commit_api_http_error_is_distinguished(self, urlopen):
