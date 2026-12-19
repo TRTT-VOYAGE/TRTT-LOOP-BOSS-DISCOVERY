@@ -13,7 +13,7 @@ The canonical DR-DK architecture calls this role **KING-NPU**: fast evidence tri
 The repeatable probe performs two separate read-only GitHub REST API requests per repository:
 
 1. `GET /repos/{owner}/{repo}` — validates canonical identity, stable repository ID, public visibility, non-archived status, default branch and language metadata.
-2. `GET /repos/{owner}/{repo}/commits?per_page=1` — validates a latest-commit record, full commit SHA, author/committer metadata and timestamps.
+2. `GET /repos/{owner}/{repo}/commits?per_page=1` — validates a latest-commit record, full commit SHA, author/committer metadata and timestamps. Both timestamps must parse as ISO-8601 values with an explicit UTC offset; malformed or timezone-naive values are rejected as `INCOMPLETE_COMMIT_METADATA`.
 
 A repository is labelled `CONNECTED_METADATA_ONLY` only when both responses return HTTP 200 and are structurally valid. Any other HTTP status is rejected even when its body looks valid. HTTP/API failures, malformed responses, private repositories, archived repositories and incomplete commit metadata receive distinct non-PASS states.
 
@@ -36,7 +36,8 @@ The script uses unauthenticated public GET requests only. It does not clone, pus
 - Source change: implemented on the T-43 feature branch; GitHub read-back PASS for all four changed files.
 - Offline synthetic tests: **PASS** in the T-43 exact-head GitHub Actions run; the GUP Spider Web Quality Gates workflow ran `python -m unittest discover -s tests -v`.
 - T-43 exact-head GitHub Actions: **PASS** — GUP Spider Web Quality Gates (run `50511460224`), Master Trigger Partitioner (run `50511460131`), Child PR SHA Integrity (run `50511460107`); all associated with head `aa110d6dbf9b5140c7bc2eedc2b54ea96420d9be`.
-- T-44 adds negative tests for non-200 repository and commit API responses; results remain pending until this branch's exact-head workflows complete.
+- T-44 adds negative tests for non-200 repository and commit API responses.
+- T-45 adds offline negative tests for malformed and timezone-naive author/committer timestamps; the exact-head CI result for this change is recorded in its Child PR after workflows complete.
 - Live API execution of the revised script: **NOT RUN**.
 - Application/runtime health, deployment, clone/push and cross-repository writes: **NOT TESTED**.
 - KING-NPU remains a metadata evidence-triage role, not hardware or autonomous approval authority.
