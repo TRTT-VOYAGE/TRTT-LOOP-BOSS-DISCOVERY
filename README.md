@@ -77,7 +77,7 @@ The Owner's execution contract for this programme is:
 3. **NO EXTRA TRIGGER FOR THE SAME WORK:** one Trigger maps to one distinct Child PR. A Child PR must contain one bounded, non-duplicate implementation outcome and its evidence. Never split, rename or repeat the same outcome to inflate progress.
 4. **PR #65 DECISION:** PR #65 was CLOSED, not merged, by the Owner's explicit decision. It is not a build dependency or an active Mother PR.
 5. **ONE COMMAND = ONE ACTION:** execute the requested bounded action, then return its exact GitHub PR or evidence link. Do not replace an action with a plan or progress narrative.
-6. **OWNER AUTHORITY:** ABU TAHER leads and reviews/merges. DIAMOND KING assists and prepares PRs; it does not self-approve or merge.
+6. **OWNER AUTHORITY:** ABU TAHER retains ownership, strategic direction, scope and revocation authority. DIAMOND KING handles routine Trigger-authorized PR lifecycle only within the merged TheRules delegations, repository permissions and required GitHub controls; it never self-approves or bypasses required human review.
 
 **Build sequence:** T-23 = Spider Web build; T-24 = end-to-end integration build; T-25 = readiness handoff. These are implementation stages, not permission to claim live operation without evidence.
 
@@ -87,44 +87,42 @@ The Owner's execution contract for this programme is:
 
 The Discovery Hub is the implementation home for the public Spider Web architecture, GUP planning/control-plane artifacts, repository discovery, schemas, validators and related tests. **TheRules remains the governance and policy source.**
 
-The historical [GUP Spider Web Mother Control Plane PR #41](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) was merged into `main`. It remains the canonical historical parent/reference for this program; it is not an open Mother PR. Per Owner direction, no new Mother PR is to be opened. The post-merge Child continuation model is documented in the [Mother Control Plane Roadmap](docs/GUP-SPIDER-WEB-MOTHER-CONTROL-PLANE-ROADMAP.md) and the [T-3 lineage recovery record](docs/T-3-MOTHER-CHILD-LINEAGE-RECOVERY.md).
+### Historical Mother anchors
 
-- **Historical Mother anchor:** PR #41 is merged; retain it as the canonical historical parent/reference. Do not describe it as open or create a replacement Mother PR.
-- **Child PR:** each later program PR must be a genuine, bounded Child PR linked to historical Mother #41. Since #41 is merged, the default base is the current `main` branch unless ABU TAHER explicitly approves another existing branch.
-- **Commits:** use as many meaningful commits as the bounded task requires. Do not impose an arbitrary three-commit cap; never amend, force-push or rewrite history to conceal changes.
-- **Merge authority:** DIAMOND KING executes eligible Trigger-authorized merges under the active TheRules delegation after exact-head checks pass, required human reviews are satisfied, and GitHub permissions allow it. It never self-approves or bypasses a control.
-- **Recovery:** regressions and documentation drift are addressed through corrective Child PRs based on current `main` and linked to historical Mother #41; never force-push, rewrite history or delete branches.
-- **Execution boundary:** GUP remains PLAN_ONLY. Trigger-authorized code checks and configured PR workflows may run; this does not authorize GUP dispatch, crawler/network execution, cross-repository writes, deployments or production actions. A discovery link is not proof of a runtime/API/data/deployment dependency.
+- [GUP Spider Web Mother PR #41](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/41) is **MERGED** and remains the historical parent for the earlier GUP C-01…C-08 sequence.
+- [DIAMOND KING OPS Mother PR #56](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/56) is **MERGED** into `main` (merge commit `492cb824e9531156c0601017a07cd4af7dba98a7`) and remains the historical foundation/coordination anchor for the later initiative.
+- Neither PR is open. Do not create a replacement or competing Mother PR unless ABU TAHER explicitly changes this direction.
+- New bounded Child PRs target the current `main` branch and link to the relevant historical anchor. Record the actual base and head SHAs; do not silently retarget a diverged PR.
 
-These rules govern this Discovery Hub program. The merged TheRules Spider-NUP addendum and delegated GitOps policy authorize Trigger-scoped Child PR preparation and eligible merge execution within actual repository permissions. Cross-repository work still requires its own applicable repository scope and authorization. GUP remains PLAN_ONLY; crawler/network execution, deployments, releases and production actions remain separately gated. The Discovery authorization is `TRTT-GUP-SPIDER-WEB-ECOSYSTEM-002`.
-The historical [GUP Spider Web Mother Control Plane PR #41](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) was merged into `main`; it remains the historical parent for the earlier GUP C-01…C-08 sequence. The Owner has designated the existing [DIAMOND KING OPS Mother PR #56](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/56) as the active Mother for the current Discovery Hub Spider Web foundation. PR #56 is open and has not been merged.
-Historical [GUP Spider Web Mother PR #41](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) was merged into `main` for the earlier C-01…C-08 sequence. The Owner then designated [DIAMOND KING OPS Mother PR #56](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/56) as the Mother for the current Discovery Hub Spider Web foundation. PR #56 is now **MERGED** into `main` (merge commit `492cb824e9531156c0601017a07cd4af7dba98a7`); it remains the historical parent/coordination anchor for this initiative, not an open integration branch.
+### Current authority and delegated PR lifecycle
 
-- **Mother history:** #41 is the historical Mother for the earlier GUP C-01…C-08 line; #56 is the designated Mother for the DIAMOND KING OPS foundation. Both are merged.
-- **Child PR:** every new Child PR in the #56 initiative must explicitly link to #56, contain one bounded outcome, and target the current `main` branch because the Mother has merged. Record the actual base SHA in each PR. A Child merge is not, by itself, production release or deployment.
-- **No replacement Mother:** do not open a replacement or competing Mother PR unless the Owner explicitly changes this direction.
-- **Commits:** use as many meaningful commits as the bounded task requires; no arbitrary three-commit ceiling. Never amend, force-push or rewrite history to conceal changes.
-- **Merge authority:** routine Owner review/merge is delegated to DIAMOND KING within the active Trigger-authorized scope. Configured human review requirements remain mandatory; DIAMOND KING never self-approves or bypasses them.
-- **Recovery:** preserve history; rebuild a misbased Child branch from current `main` and port only reviewed, relevant changes. Do not silently retarget a diverged PR.
-- **Automation boundary:** PR creation may start configured GitHub Actions. Trigger-authorized repository checks may run on the exact PR head; do not dispatch unrelated workflows, disable protections or modify workflow permissions without separate authorization.
-- **Execution boundary:** GUP remains PLAN_ONLY. Crawler/network requests, cross-repository writes, deployments and production actions require separate explicit authorization. A discovery link is not proof of a runtime/API/data/deployment dependency.
+- **Owner:** ABU TAHER retains ownership, strategic direction, task scope, governance decisions and revocation authority.
+- **Routine PR delegation — TheRules #244:** DIAMOND KING may validate, repair within scope, re-check and merge eligible Trigger-authorized routine PRs without a repeated per-PR Owner prompt, but only when every applicable GitHub check, required human review, permission and branch-protection control is satisfied.
+- **GUP Child PR delegation — TheRules #246:** this narrower delegation applies only to eligible GUP Child PRs in its seven listed program repositories. It does not authorize Mother PRs, top-level integration PRs or governance-policy changes.
+- **No self-approval or bypass:** DIAMOND KING cannot approve its own PR, bypass required human review, bypass checks, disable protections or misreport evidence. If a required human review or permission is missing, the PR remains BLOCKED/WAITING.
+- **No replacement Mother:** Mother PRs #41 and #56 remain merged historical anchors; new work proceeds as scoped Child PRs.
 
-These rules govern this Discovery Hub initiative and do not override TheRules' restrictions on other repositories. Cross-repository Child PRs remain BLOCKED until the applicable governance policy is explicitly changed and merged by the Owner. README wording documents the operating model; it does not itself enforce GitHub permissions or branch protection. The Discovery authorization `TRTT-GUP-SPIDER-WEB-ECOSYSTEM-002` and its no-test/no-workflow boundary remain subject to the current governing policy.
+### Tests, workflows and execution boundary
 
+- **TheRules #239 remains the default:** no assistant-run tests, synthetic/load tests, crawler/network runs or manual workflow dispatches unless a later, bounded Owner exception explicitly authorizes the exact activity.
+- A PR event can automatically start repository workflows. Before opening a PR, inspect and disclose its triggers, permissions and downstream effects. A task-specific Owner exception must identify the exact repository and task, permitted automatic workflow/test activity, duration, and actions that remain prohibited.
+- A PR/merge delegation does **not** independently authorize test execution, manual dispatch, crawler/network activity, cross-repository writes, deployments, releases or production changes.
+- If an authorized PR event automatically runs checks, report the actual run results and exact head SHA. If no check ran, record **NOT RUN / NOT TESTED**; never infer PASS from a missing status.
+- GUP remains **PLAN_ONLY**. Crawler/network execution, cross-repository writes, deployments, releases and production actions remain separately gated.
+- Public directory links and repository graph edges are not proof of technical dependencies, runtime integrations, code ownership or operational status.
+- README text documents policy; it does not prove GitHub permissions, branch protection, required reviews, runtime correctness or deployment state.
 
+The Discovery authorization `TRTT-GUP-SPIDER-WEB-ECOSYSTEM-002` remains subordinate to the current TheRules policies, including #239, #244, #246 and #249.
 
-## Current delegated PR lifecycle — 2026-12-19
+## Current delegated PR lifecycle — scope summary
 
-This section supersedes older Owner-only merge wording elsewhere in this README where it conflicts with the merged TheRules Spider-NUP addendum and delegated GitOps policy.
+The active delegations are bounded and cumulative only where their scopes do not conflict:
 
-- **Owner:** ABU TAHER retains repository ownership, task scope, strategic decisions and the right to revoke delegation.
-- **AI executor:** DIAMOND KING owns routine Trigger-authorized implementation, PR preparation, exact-head inspection, checks, failure diagnosis, in-scope fixes, re-checks, merge readiness and eligible merge execution.
-- **No repeated Owner prompt:** routine PRs do not require Abu Taher's manual review or merge when the active delegation applies and GitHub's configured rules permit the merge.
-- **No self-approval:** DIAMOND KING cannot approve its own PR. Any configured required human review must be supplied by an authorized human reviewer; if unavailable, the PR is BLOCKED/WAITING and is not merged.
-- **Exact-head gate:** the PR must be open, non-draft, correctly scoped and based on the intended branch; all configured required checks must PASS on the exact current head; no unresolved blocking review/security/privacy/license/provenance issue may remain; GitHub must report it mergeable and the integration must have merge permission.
-- **Failure loop:** diagnose and fix failures only within the authorized scope, push a new commit, and rerun checks. Never bypass, suppress or misreport a failed check. A changed head requires fresh verification.
-- **After merge:** verify GitHub's merged state and record the actual merge commit and actor. A merge is not deployment/runtime proof.
-- **Still separate:** GUP stays PLAN_ONLY; deployments, releases, crawler/network execution, destructive operations, secrets/ruleset/branch-protection changes and production actions require separate authorization.
+1. TheRules #244 covers routine Trigger-authorized PR lifecycle within its stated scope.
+2. TheRules #246 adds the specific GUP Child PR merge delegation for its seven listed program repositories; it does not expand Mother or top-level integration authority.
+3. Required GitHub checks, authorized human reviews, repository permissions and branch protections remain mandatory.
+4. No delegation grants permission to self-approve, bypass controls, run otherwise-prohibited tests, manually dispatch workflows, crawl live sites, write across repositories, deploy, release or change production.
+5. After any merge, verify GitHub's actual merged state and record the real merge commit. A merge is not deployment/runtime proof.
 
 ## 0. Owner's visual master dashboard — public GitHub / GUP / GPU plan
 
@@ -586,9 +584,9 @@ The `Master Trigger Partitioner` GitHub Actions workflow declares `permissions: 
 1. Confirm the task belongs to the Discovery Hub and inspect existing branches and PRs.
 2. Keep one coherent task in one repository and use a dedicated feature branch.
 3. Do not push directly to `main`.
-4. Review the complete diff, read back changed files and run relevant checks.
+4. Review the complete diff and read back changed files. Run checks only when the current TheRules policy and a task-specific Owner authorization permit; otherwise record NOT RUN / NOT TESTED.
 5. Open a focused PR with exact test results, limitations, privacy review and evidence.
-6. DIAMOND KING validates and merges eligible Trigger-authorized PRs under the active TheRules delegation. It never self-approves; configured human reviews and all GitHub controls remain mandatory.
+6. DIAMOND KING may validate and merge eligible routine Trigger PRs under TheRules #244 and eligible GUP Child PRs under #246, strictly within each delegation's scope. It never self-approves or bypasses required human reviews, checks, permissions or protections.
 7. Deployment, repository creation, token use, branch deletion and other privileged operations require their own explicit Owner authorization.
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
