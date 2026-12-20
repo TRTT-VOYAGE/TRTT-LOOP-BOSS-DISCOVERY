@@ -173,18 +173,19 @@ The controller's current per-plan input limit is **256 public records**, as defi
 | GUP-07 | PR preparation and evidence package | No self-approval or merge |
 | GUP-08 | Audit ledger and status reporting | PASS / FAIL / NOT TESTED / NOT VERIFIED / BLOCKED |
 
-### 4. Six public operating hubs
+### 4. Five active public operating hubs
 
 | Hub | Public repository | Intended responsibility |
 |---|---|---|
+| Factory / LOOP BOSS | [TRTT-LOOP-BOSS-CORE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE) | Central operating and orchestration hub |
 | Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Owner rules, privacy, GitOps policy |
-| Factory / OS-AI | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Future governed orchestration |
-| Discovery | [Discovery Hub](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB) | Public directory, graph and PLAN_ONLY planning |
-| CRM Product | [TRTT-CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | CRM product source and runtime |
+| CRM Product | [TRTT-LOOP-BOSS-CRM](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM) | CRM product hub |
+| Discovery / Spider Web | [TRTT-LOOP-BOSS-DISCOVERY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY) | Public discovery directory and evidence-labelled registry |
 | Publishing | [TRTT Voyage Publishing](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Publishing website and editorial workflow |
-| Presentation | [Blog Theme / UI](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Presentation and interface work |
 
-These are navigation and responsibility groupings, not technical integration claims.
+The previously unresolved presentation repository was explicitly excluded from the current Owner-approved Spider Web scope and was not substituted. The separate 15-repository working scope is recorded in [SPIDER-WEB/pilot-manifest.json](SPIDER-WEB/pilot-manifest.json).
+
+These are navigation and responsibility groupings, not technical integration claims. Repository membership does not prove a runtime or source-level dependency.
 
 ### 5. Public repository directory — complete current public snapshot
 
