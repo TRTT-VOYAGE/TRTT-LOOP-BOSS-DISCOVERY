@@ -187,6 +187,26 @@ The previously unresolved presentation repository was explicitly excluded from t
 
 These are navigation and responsibility groupings, not technical integration claims. Repository membership does not prove a runtime or source-level dependency.
 
+### 5. Spider Web evidence graph — current README scan
+
+The 15-repository scope was re-read from GitHub and its README references were extracted with source-line and blob-SHA evidence.
+
+| Measure | Result |
+|---|---:|
+| In-scope repositories | **15** |
+| README reads | **15/15 READ_OK** |
+| README portfolio-reference evidence lines | **84** |
+| Distinct directed repository pairs | **28** |
+| Verified API integration edges | **0** |
+| Verified technical dependency edges | **0** |
+| Verified runtime integration edges | **0** |
+
+- [Open the Spider Web graph](SPIDER-WEB/GRAPH.md)
+- [Open the complete README edge evidence JSON](SPIDER-WEB/readme-reference-edges.json)
+- [Open the owner-approved scope manifest](SPIDER-WEB/pilot-manifest.json)
+
+**Interpretation:** the 84 references are README hyperlinks and raw asset references only. They are evidence of documented portfolio/navigation references, not proof of API calls, package imports, shared data, deployment coupling, workflow execution or runtime integration. The edge file records each source repository, target repository, README line, excerpt and source README blob SHA.
+
 ### 5. Public repository directory — complete current public snapshot
 
 The table below expands the **89 public, non-fork records** from the TheRules registry. Hub/category labels are copied from that dated registry; missing hub labels remain UNCLASSIFIED. No private repository identity, metadata or count is included.
