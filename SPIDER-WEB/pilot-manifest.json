@@ -17,7 +17,21 @@
     "source_level_dependency_edges": "NOT_VERIFIED",
     "api_integrations": "NOT_VERIFIED unless independently supported by source/config evidence",
     "tests": "NOT_RUN",
-    "workflow_dispatch": "NOT_AUTHORIZED"
+    "workflow_dispatch": "NOT_AUTHORIZED",
+    "readme_link_scan": {
+      "scan_id": "TRTT-SPIDER-WEB-README-REFERENCE-SCAN-20261221",
+      "source": "15 current README files on main",
+      "repositories_scanned": 15,
+      "readmes_read_ok": 15,
+      "portfolio_reference_edges": 84,
+      "distinct_directed_repository_pairs": 28,
+      "api_integration_edges_verified": 0,
+      "technical_dependency_edges_verified": 0,
+      "runtime_integration_edges_verified": 0,
+      "artifact": "SPIDER-WEB/readme-reference-edges.json",
+      "graph": "SPIDER-WEB/GRAPH.md",
+      "note": "README hyperlinks and raw asset references only; no technical or runtime integration is inferred."
+    }
   },
   "repositories": [
     {
