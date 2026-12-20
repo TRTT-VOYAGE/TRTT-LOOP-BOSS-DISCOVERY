@@ -1,35 +1,64 @@
-# Spider Web Dependency Graph — Five-Repository Pilot
+# Spider Web Graph — Owner-Approved 15-Repository Scope
 
-**Observed:** 2026-12-19  
-**Source:** TheRules `registry/public-spider-web-graph.json` plus current repository README and metadata readback.
+**Snapshot:** 2026-12-21  
+**Manifest:** [pilot-manifest.json](./pilot-manifest.json)  
+**Graph semantics:** scope membership is not technical dependency.
+
+## Scope topology
 
 ```mermaid
 flowchart TD
-    HUB["Discovery Hub<br/>public discovery directory"]
-    OWNER["ABU-TAHER<br/>Founder profile"]
-    OS["DR-DK-SOVEREIGN-AI-OS<br/>Factory / governance architecture"]
-    CRM["TRTT-CLIENTFLOW<br/>CRM product"]
-    WEB["TRTT-Voyage-Publishing-Website<br/>Publishing platform"]
+  CORE["LOOP BOSS Core"]
+  RULES["TheRules"]
+  CRM["CRM"]
+  DISC["Discovery / Spider Web"]
+  WEB["Publishing Website"]
+  AGENT["Agent Engine"]
+  GRAPH["Graph Engine"]
+  INSIGHTS["GitHub Insights"]
+  FRAME["Framework"]
+  DIRECTORY["Project Directory"]
+  ZERO["Zero-Trust Guardian"]
+  MEMORY["AI Governance Memory Vault"]
+  UTILITY["Utility Hub"]
+  WORKFLOW["Workflow Engine"]
+  TEAM["AI Team Platform"]
 
-    HUB -. "public_portfolio_listing<br/>dependency = false" .-> OWNER
-    HUB -. "public_portfolio_listing<br/>dependency = false" .-> OS
-    HUB -. "public_portfolio_listing<br/>dependency = false" .-> CRM
-    HUB -. "public_portfolio_listing<br/>dependency = false" .-> WEB
+  CORE -. "scope_member" .-> RULES
+  CORE -. "scope_member" .-> CRM
+  CORE -. "scope_member" .-> DISC
+  CORE -. "scope_member" .-> WEB
+  CORE -. "scope_member" .-> AGENT
+  CORE -. "scope_member" .-> GRAPH
+  CORE -. "scope_member" .-> INSIGHTS
+  CORE -. "scope_member" .-> FRAME
+  CORE -. "scope_member" .-> DIRECTORY
+  CORE -. "scope_member" .-> ZERO
+  CORE -. "scope_member" .-> MEMORY
+  CORE -. "scope_member" .-> UTILITY
+  CORE -. "scope_member" .-> WORKFLOW
+  CORE -. "scope_member" .-> TEAM
 ```
 
-## Relationship findings
+The dashed links above are **inventory membership visualization only**. They do not claim that LOOP BOSS Core calls, imports, deploys, or technically depends on the other repositories.
 
-| From | To | Relationship | Technical dependency? | Evidence |
-|---|---|---|---|---|
-| Discovery Hub | ABU-TAHER | Public portfolio listing | **No** | TheRules canonical graph |
-| Discovery Hub | DR-DK-SOVEREIGN-AI-OS | Public portfolio listing | **No** | TheRules canonical graph |
-| Discovery Hub | TRTT-CLIENTFLOW | Public portfolio listing | **No** | TheRules canonical graph |
-| Discovery Hub | Publishing Website | Public portfolio listing | **No** | TheRules canonical graph |
+## Relationship evidence policy
 
-**Result:** four directory edges are verified in the canonical public graph. No technical dependency edge among these five repositories is verified. The Website and ClientFlow READMEs explicitly describe their Spider Web relationship as public navigation/discovery and state `technical dependency: false`.
+| Relationship | Evidence required | Current certification |
+|---|---|---|
+| Scope membership | Owner-approved manifest + GitHub repository metadata | **VERIFIED** |
+| Portfolio listing | Actual public link in source/README | **VERIFY PER EDGE** |
+| API integration | Endpoint, caller, contract/configuration evidence | **NOT VERIFIED** |
+| Package / technical dependency | Import, package manifest, build config, or equivalent source evidence | **NOT VERIFIED** |
+| Runtime integration | Authorized end-to-end or health validation | **NOT TESTED** |
+| Deployment coupling | Deployment configuration and verified target evidence | **NOT VERIFIED** |
 
-## Important distinction
+## Graph result
 
-A repository link, hub role, shared brand, workflow reference or README statement does not prove a package dependency, API call, shared database, deployment coupling or runtime integration. Technical edges must be added only after source-code/configuration evidence identifies the dependency and the evidence is independently checked.
+- 15 repository identities are present in the approved manifest.
+- 15 repositories returned public metadata and root-directory reads.
+- README retrieval was completed for all 15.
+- No technical dependency edges are asserted from inventory membership.
+- Runtime, deployment, API integration and test status remain unverified / not tested.
 
-TheRules graph snapshot reports 89 public nodes and 88 directory edges as observed on 2026-12-18. This five-node view is a focused pilot projection, not a replacement for the canonical registry.
+**Truth First · Human Leads · AI Assists · GitHub Proves**
