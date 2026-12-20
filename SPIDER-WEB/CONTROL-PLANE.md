@@ -25,6 +25,7 @@ The Owner-approved Spider Web review scope contains exactly the 15 public reposi
 | Repository identity / public metadata | **15/15 READ_OK** | Exact full name, repository ID, public visibility, main branch and archived flag read from GitHub |
 | Root directory metadata | **15/15 READ_OK** | Root contents listing retrieved |
 | README retrieval | **15/15 READ_OK** | README content retrieved for review |
+| README reference graph | **84 references / 28 directed pairs** | Exact README line and source blob SHA evidence; portfolio links only |
 | Runtime / website health | **NOT TESTED** | No live application probe performed |
 | Deployment health | **NOT TESTED** | No deployment validation performed |
 | Technical dependency edges | **NOT VERIFIED** | No source-level dependency graph is asserted |
@@ -68,7 +69,7 @@ The graph may display:
 - `technical_dependency`: only with source/configuration evidence identifying the dependency;
 - `runtime_integration`: only after an authorized runtime validation.
 
-No technical dependency, API integration, or runtime edge is certified by this inventory alone.
+The current README scan records 84 portfolio-reference evidence lines across 28 directed repository pairs. No technical dependency, API integration, or runtime edge is certified by those links.
 
 ## Safety and change boundary
 
@@ -78,4 +79,4 @@ No technical dependency, API integration, or runtime edge is certified by this i
 - No Child PR is opened by this work session.
 - Owner review and merge remain mandatory.
 
-**Current result:** inventory identity and scope are reconciled; runtime and source-level integration readiness remain explicitly unverified.
+**Current result:** the 15-repository inventory is reconciled and its README reference graph is recorded. Runtime, API and source-level technical integration readiness remain explicitly unverified.
