@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import tempfile
@@ -62,7 +63,8 @@ def build_and_export_snapshot(
         raise SpiderWebBuildError("output parent directories must already exist")
 
     try:
-        registry = json.loads(source.read_text(encoding="utf-8"))
+        source_bytes = source.read_bytes()
+        registry = json.loads(source_bytes.decode("utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise SpiderWebBuildError(f"could not read registry JSON: {exc}") from exc
     if not isinstance(registry, dict):
@@ -76,8 +78,17 @@ def build_and_export_snapshot(
     _atomic_write_text(json_path, json_text)
     _atomic_write_text(html_path, html)
 
+    json_bytes = json_path.read_bytes()
+    html_bytes = html_path.read_bytes()
     return {
         "status": result["status"],
+        "artifact_evidence": {
+            "algorithm": "sha256",
+            "source_registry": {"path": str(source), "bytes": len(source_bytes), "sha256": hashlib.sha256(source_bytes).hexdigest()},
+            "json_snapshot": {"path": str(json_path), "bytes": len(json_bytes), "sha256": hashlib.sha256(json_bytes).hexdigest()},
+            "html_snapshot": {"path": str(html_path), "bytes": len(html_bytes), "sha256": hashlib.sha256(html_bytes).hexdigest()},
+            "generated_at": evaluation_time.astimezone(timezone.utc).isoformat(),
+        },
         "json_output": str(json_path),
         "html_output": str(html_path),
         "repositories": result["summary"]["repositories"],

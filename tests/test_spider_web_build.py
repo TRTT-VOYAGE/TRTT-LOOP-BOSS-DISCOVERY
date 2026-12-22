@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 from unittest.mock import patch
@@ -47,6 +48,12 @@ class SpiderWebBuildTests(unittest.TestCase):
             self.assertEqual(result["live_status"], "NOT_TESTED")
             report = json.loads(json_out.read_text(encoding="utf-8"))
             self.assertEqual(report["mode"], "OFFLINE_PLAN_ONLY")
+            evidence = result["artifact_evidence"]
+            self.assertEqual(evidence["algorithm"], "sha256")
+            self.assertEqual(evidence["source_registry"]["sha256"], hashlib.sha256(source.read_bytes()).hexdigest())
+            self.assertEqual(evidence["json_snapshot"]["sha256"], hashlib.sha256(json_out.read_bytes()).hexdigest())
+            self.assertEqual(evidence["html_snapshot"]["sha256"], hashlib.sha256(html_out.read_bytes()).hexdigest())
+            self.assertEqual(evidence["generated_at"], NOW.isoformat())
             self.assertIn("Static public metadata snapshot only", html_out.read_text(encoding="utf-8"))
 
     def test_atomic_write_preserves_existing_output_when_replace_fails(self):
