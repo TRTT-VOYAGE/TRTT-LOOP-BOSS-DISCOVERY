@@ -48,3 +48,23 @@ A successful result means only that the selected file bytes match the supplied e
 ## Scope boundary
 
 This tool is offline and read-only with respect to the supplied evidence and artifact files. It does not activate the Spider Web crawler or any LOOP/GPU system. Network access, live discovery, GitHub writes, workflow dispatch, cross-repository operations, authentication, deployment, and production execution are outside its scope and require separate authorization.
+
+## Evidence input validation contract
+
+The verifier treats the evidence document as untrusted input. It validates the
+metadata before reporting a successful result:
+
+| Input | Required contract | Failure behavior |
+|---|---|---|
+| Algorithm | Must be exactly `sha256` | Verification fails |
+| Generation timestamp | Must be a parseable, timezone-aware ISO-8601 string | Verification fails |
+| Artifact records | Must include source registry, JSON snapshot and HTML snapshot records | Missing or malformed records fail |
+| Caller-selected path | Each recorded path must exactly match the corresponding caller-supplied path | A mismatch fails before that artifact path is opened |
+| Byte length | Must equal the selected file's actual byte length | Verification fails |
+| Digest | Must equal the SHA-256 digest recomputed from the selected file bytes | Verification fails |
+
+The CLI reports input or verification failures with exit code `2` and a JSON
+error object on standard error. A successful verification reports
+`valid: true` on standard output. These results establish byte-level agreement
+with the supplied evidence only; they do not authenticate the evidence
+producer or establish the truth or freshness of the registry data.
