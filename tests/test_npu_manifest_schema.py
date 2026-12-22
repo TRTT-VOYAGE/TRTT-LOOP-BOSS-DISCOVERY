@@ -49,6 +49,15 @@ class PublicPilotManifestSchemaTests(unittest.TestCase):
         candidate["observed_on"] = "19-12-2026"
         self.assertTrue(list(VALIDATOR.iter_errors(candidate)))
 
+    def test_rejects_scope_count_or_repository_count_mismatch(self):
+        candidate = dict(MANIFEST)
+        candidate["scope_count"] = 14
+        self.assertTrue(list(VALIDATOR.iter_errors(candidate)))
+
+        candidate = json.loads(json.dumps(MANIFEST))
+        candidate["repositories"].pop()
+        self.assertTrue(list(VALIDATOR.iter_errors(candidate)))
+
 
 if __name__ == "__main__":
     unittest.main()

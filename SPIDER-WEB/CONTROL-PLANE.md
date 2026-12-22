@@ -1,50 +1,82 @@
-# Spider Web Control Plane — Pilot Dashboard
+# Spider Web Control Plane — Owner-Approved Scope
 
-**Owner:** ABU TAHER — ASHES KING  
-**Snapshot:** 2026-12-19 UTC  
-**Scope:** five public pilot repositories.
+**Human Owner:** ABU TAHER  
+**Assistant:** DIAMOND KING ASSISTANT  
+**Snapshot:** 2026-12-21  
+**Registry source:** [15-repository scope manifest](./pilot-manifest.json)  
+**Operating principle:** Human Leads. AI Assists. GitHub Proves.
 
-## Fleet pulse
+## Current scope
 
-| Signal | Result | Meaning |
+The Owner-approved Spider Web review scope contains exactly the 15 public repositories listed in `pilot-manifest.json`. The unresolved repository slug was explicitly excluded by the Owner and was not replaced.
+
+| Layer | Repositories | Purpose |
 |---|---:|---|
-| Pilot repositories | 5 | Five selected public repositories |
-| Metadata API reads | 5 / 5 PASS | Valid repository JSON returned |
-| Public visibility | 5 / 5 PASS | All five are public |
-| Not archived | 5 / 5 PASS | GitHub metadata reports archived=false |
-| Latest commit metadata | 5 / 5 PASS | A latest commit record was returned |
-| Runtime / website health | 0 verified | NOT TESTED |
-| Deployment health | 0 verified | NOT TESTED |
-| Technical dependency edges | 0 verified | Directory links are not dependencies |
-| Full 104-repository reconciliation | BLOCKED / NOT VERIFIED | This pilot covers five only |
+| Core hubs | 5 | LOOP BOSS, governance, CRM, discovery, publishing |
+| Engines | 5 | Agent, graph, GitHub insights, framework, project directory |
+| Domain repositories | 3 | Zero-trust guardian, memory vault, utility hub |
+| Supporting platforms | 2 | Workflow engine, AI team platform |
+| **Total in this scope** | **15** | **Owner-approved public scope** |
 
-## Repository health table
+## Evidence status
 
-| Repository | Role | Language | Latest commit (UTC) | Metadata | Runtime |
-|---|---|---|---|---|---|
-| [ABU-TAHER](https://github.com/TRTT-VOYAGE/ABU-TAHER) | Founder profile | Python | 2026-12-17 01:33:37 | <span>PUBLIC · ACTIVE · API_OK</span> | NOT_TESTED |
-| [Publishing Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Publishing | HTML | 2026-12-18 21:06:36 | PUBLIC · ACTIVE · API_OK | NOT_TESTED |
-| [TRTT-CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | CRM product | JavaScript | 2026-12-18 21:06:19 | PUBLIC · ACTIVE · API_OK | NOT_TESTED |
-| [DR-DK-SOVEREIGN-AI-OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Factory / OS | HTML | 2026-12-18 21:05:17 | PUBLIC · ACTIVE · API_OK | NOT_TESTED |
-| [Discovery Hub](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB) | Discovery | Python | 2026-12-19 02:24:39 | PUBLIC · ACTIVE · API_OK | NOT_TESTED |
+| Check | Result | Meaning |
+|---|---|---|
+| Repository identity / public metadata | **15/15 READ_OK** | Exact full name, repository ID, public visibility, main branch and archived flag read from GitHub |
+| Root directory metadata | **15/15 READ_OK** | Root contents listing retrieved |
+| README retrieval | **15/15 READ_OK** | README content retrieved for review |
+| README reference graph | **84 references / 28 directed pairs** | Exact README line and source blob SHA evidence; portfolio links only |
+| Runtime / website health | **NOT TESTED** | No live application probe performed |
+| Deployment health | **NOT TESTED** | No deployment validation performed |
+| Technical dependency edges | **NOT VERIFIED** | No source-level dependency graph is asserted |
+| API integrations | **NOT VERIFIED** | Requires code/configuration evidence |
+| Tests | **NOT RUN** | No tests or workflows were dispatched |
+| Private repositories | **EXCLUDED** | No private identities or metadata are disclosed |
 
-## Companion deliverables
+## Architecture layers
 
-The companion artifacts are maintained in their own independent Child PRs:
-- [Inventory and public manifest — PR #78](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/78)
-- [Evidence-labelled graph — PR #79](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/79)
-- [KING-NPU test — PR #81](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/81)
-- [One-command checker — PR #82](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/82)
+### Core hubs
+- [LOOP BOSS Core](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE)
+- [TheRules](https://github.com/TRTT-VOYAGE/TheRules)
+- [CRM](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM)
+- [Discovery / Spider Web](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY)
+- [Publishing Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website)
 
-## Status semantics
+### Engines
+- [Agent Engine](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE)
+- [Graph Engine](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE)
+- [GitHub Insights](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS)
+- [Framework](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK)
+- [Project Directory](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY)
 
-- **API_OK:** a read-only GitHub repository metadata request and latest-commit request returned parseable data.
-- **ACTIVE:** GitHub metadata reports `archived=false`; it does not mean the app is online.
-- **NOT_TESTED:** no HTTP application probe, workflow execution, deployment check or production test was performed.
-- **NOT_VERIFIED:** no source/configuration evidence supports a technical dependency claim.
+### Domain repositories
+- [Zero-Trust Secret Backup Guardian](https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian)
+- [Personal AI Governance Memory Vault](https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault)
+- [Private Algorithm-Free Utility Hub](https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub)
 
-## Fleet boundary
+### Supporting platforms
+- [Workflow Engine](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE)
+- [AI Team Platform](https://github.com/TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM)
 
-TheRules' canonical public registry snapshot lists 89 public non-fork repositories observed on 2026-12-18. The Owner-stated 104-repository target is not reconciled by this five-repository pilot. Private identities and metadata are excluded from this public dashboard. A future full-fleet run must use a separate Owner-controlled private manifest stored outside this repository.
+## Relationship and graph policy
 
-**Human Leads. AI Assists. GitHub Proves.**
+A repository's inclusion in this scope, a README link, shared ownership, or a common brand is **not** proof of a technical dependency.
+
+The graph may display:
+- `scope_member`: verified membership in this Owner-approved inventory;
+- `portfolio_listing`: a public directory or navigation link, if the link itself is verified;
+- `api_integration`: only with source/configuration evidence identifying the endpoint and caller;
+- `technical_dependency`: only with source/configuration evidence identifying the dependency;
+- `runtime_integration`: only after an authorized runtime validation.
+
+The current README scan records 84 portfolio-reference evidence lines across 28 directed repository pairs. No technical dependency, API integration, or runtime edge is certified by those links.
+
+## Safety and change boundary
+
+- Read-only repository inventory and documentation reconciliation only.
+- No workflow dispatch, tests, crawler live-run, deployment, secrets operation, merge, or branch deletion.
+- Mother PR #616 remains separate and must remain open/unmerged per Owner instruction.
+- No Child PR is opened by this work session.
+- Owner review and merge remain mandatory.
+
+**Current result:** the 15-repository inventory is reconciled and its README reference graph is recorded. Runtime, API and source-level technical integration readiness remain explicitly unverified.

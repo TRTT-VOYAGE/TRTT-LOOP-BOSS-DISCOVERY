@@ -1,35 +1,82 @@
-# Spider Web Dependency Graph — Five-Repository Pilot
+# Spider Web — README Evidence Graph
 
-**Observed:** 2026-12-19  
-**Source:** TheRules `registry/public-spider-web-graph.json` plus current repository README and metadata readback.
+**Scan:** `TRTT-SPIDER-WEB-README-REFERENCE-SCAN-20261221`  
+**Scope:** 15 Owner-approved public repositories  
+**Evidence:** 15/15 README reads returned content and a source commit SHA.  
+**Graph type:** README hyperlink / raw asset reference graph.
+
+## Current measured result
+
+- Repositories inspected: **15**
+- README reads: **15/15 READ_OK**
+- Evidence-backed portfolio-reference edges: **84**
+- Distinct directed repository pairs: **28**
+- API integration edges: **0 verified**
+- Technical dependency edges: **0 verified**
+- Runtime integration edges: **0 verified**
+
+## Mermaid topology
 
 ```mermaid
-flowchart TD
-    HUB["Discovery Hub<br/>public discovery directory"]
-    OWNER["ABU-TAHER<br/>Founder profile"]
-    OS["DR-DK-SOVEREIGN-AI-OS<br/>Factory / governance architecture"]
-    CRM["TRTT-CLIENTFLOW<br/>CRM product"]
-    WEB["TRTT-Voyage-Publishing-Website<br/>Publishing platform"]
-
-    HUB -. "public_portfolio_listing<br/>dependency = false" .-> OWNER
-    HUB -. "public_portfolio_listing<br/>dependency = false" .-> OS
-    HUB -. "public_portfolio_listing<br/>dependency = false" .-> CRM
-    HUB -. "public_portfolio_listing<br/>dependency = false" .-> WEB
+flowchart LR
+  R0["TRTT-LOOP-BOSS-CORE"]
+  R1["TheRules"]
+  R2["TRTT-LOOP-BOSS-CRM"]
+  R3["TRTT-LOOP-BOSS-DISCOVERY"]
+  R4["TRTT-Voyage-Publishing-Website"]
+  R5["TRTT-LOOP-BOSS-AGENT-ENGINE"]
+  R6["TRTT-LOOP-BOSS-GRAPH-ENGINE"]
+  R7["TRTT-LOOP-BOSS-GITHUB-INSIGHTS"]
+  R8["TRTT-LOOP-BOSS-FRAMEWORK"]
+  R9["TRTT-LOOP-BOSS-PROJECT-DIRECTORY"]
+  R10["Zero-Trust-Secret-Backup-Guardian"]
+  R11["Personal-AI-Governance-Memory-Vault"]
+  R12["Private-Algorithm-Free-Utility-Hub"]
+  R13["TRTT-LOOP-BOSS-WORKFLOW-ENGINE"]
+  R14["TRTT-AI-TEAM-PLATFORM"]
+  R0 -. "README reference" .-> R4
+  R0 -. "README reference" .-> R1
+  R2 -. "README reference" .-> R0
+  R2 -. "README reference" .-> R4
+  R2 -. "README reference" .-> R3
+  R2 -. "README reference" .-> R1
+  R3 -. "README reference" .-> R1
+  R3 -. "README reference" .-> R4
+  R3 -. "README reference" .-> R12
+  R3 -. "README reference" .-> R10
+  R4 -. "README reference" .-> R1
+  R5 -. "README reference" .-> R1
+  R5 -. "README reference" .-> R4
+  R6 -. "README reference" .-> R1
+  R6 -. "README reference" .-> R4
+  R7 -. "README reference" .-> R1
+  R7 -. "README reference" .-> R4
+  R8 -. "README reference" .-> R1
+  R8 -. "README reference" .-> R4
+  R9 -. "README reference" .-> R1
+  R9 -. "README reference" .-> R4
+  R10 -. "README reference" .-> R1
+  R10 -. "README reference" .-> R4
+  R11 -. "README reference" .-> R1
+  R11 -. "README reference" .-> R4
+  R12 -. "README reference" .-> R1
+  R12 -. "README reference" .-> R4
+  R14 -. "README reference" .-> R1
 ```
 
-## Relationship findings
+All dotted edges mean **portfolio reference only**. They are derived from exact README lines and do not mean one repository calls, imports, deploys, or depends on another.
 
-| From | To | Relationship | Technical dependency? | Evidence |
-|---|---|---|---|---|
-| Discovery Hub | ABU-TAHER | Public portfolio listing | **No** | TheRules canonical graph |
-| Discovery Hub | DR-DK-SOVEREIGN-AI-OS | Public portfolio listing | **No** | TheRules canonical graph |
-| Discovery Hub | TRTT-CLIENTFLOW | Public portfolio listing | **No** | TheRules canonical graph |
-| Discovery Hub | Publishing Website | Public portfolio listing | **No** | TheRules canonical graph |
+## Evidence file
 
-**Result:** four directory edges are verified in the canonical public graph. No technical dependency edge among these five repositories is verified. The Website and ClientFlow READMEs explicitly describe their Spider Web relationship as public navigation/discovery and state `technical dependency: false`.
+[readme-reference-edges.json](./readme-reference-edges.json) contains every detected edge with:
+- source and target repository full names;
+- source README line number;
+- exact evidence excerpt;
+- source README blob SHA;
+- relationship classification.
 
-## Important distinction
+## Interpretation
 
-A repository link, hub role, shared brand, workflow reference or README statement does not prove a package dependency, API call, shared database, deployment coupling or runtime integration. Technical edges must be added only after source-code/configuration evidence identifies the dependency and the evidence is independently checked.
+This is a live GitHub-source read performed during this session, not a crawler runtime execution. It discovers documented references. It does not execute repository code or infer technical integration from brand/navigation links.
 
-TheRules graph snapshot reports 89 public nodes and 88 directory edges as observed on 2026-12-18. This five-node view is a focused pilot projection, not a replacement for the canonical registry.
+**Not tested:** live application health, API calls, package imports across repositories, deployment coupling, workflow execution, tests, and scheduled refresh.
