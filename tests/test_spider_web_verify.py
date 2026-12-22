@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from control_plane.spider_web_build import build_and_export_snapshot
+from control_plane.spider_web_build import SpiderWebBuildError, build_and_export_snapshot
 from control_plane.spider_web_verify import main, verify_evidence_file
 
 NOW = datetime(2026, 12, 19, 3, 0, tzinfo=timezone.utc)
@@ -85,7 +85,7 @@ class SpiderWebVerifyCliTests(unittest.TestCase):
 
     def test_rejects_non_object_evidence_json(self):
         self.evidence.write_text("[]", encoding="utf-8")
-        with self.assertRaisesRegex(Exception, "root must be an object"):
+        with self.assertRaisesRegex(SpiderWebBuildError, "root must be an object"):
             verify_evidence_file(
                 self.evidence, source_registry=self.registry,
                 json_snapshot=self.snapshot, html_snapshot=self.html,
@@ -101,5 +101,25 @@ class SpiderWebVerifyCliTests(unittest.TestCase):
         self.assertEqual(before, (self.registry.read_bytes(), self.snapshot.read_bytes(), self.html.read_bytes()))
 
 
+    def test_verifies_nested_artifact_evidence_document(self):
+        summary = json.loads(self.evidence.read_text(encoding="utf-8"))
+        self.evidence.write_text(
+            json.dumps({"artifact_evidence": summary["artifact_evidence"]}),
+            encoding="utf-8",
+        )
+        result = verify_evidence_file(
+            self.evidence, source_registry=self.registry,
+            json_snapshot=self.snapshot, html_snapshot=self.html,
+        )
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["algorithm"], "sha256")
+
+    def test_rejects_non_object_nested_artifact_evidence(self):
+        self.evidence.write_text(json.dumps({"artifact_evidence": []}), encoding="utf-8")
+        with self.assertRaisesRegex(SpiderWebBuildError, "artifact_evidence must be an object"):
+            verify_evidence_file(
+                self.evidence, source_registry=self.registry,
+                json_snapshot=self.snapshot, html_snapshot=self.html,
+            )
 if __name__ == "__main__":
     unittest.main()
