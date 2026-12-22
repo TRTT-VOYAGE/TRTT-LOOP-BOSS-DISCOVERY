@@ -1,15 +1,9 @@
 name: DIAMOND KING T26 Auto Merge Controller
 
 on:
+  # Historical T-26 batch is retired. Manual dispatch is retained only for
+  # an auditable no-op; fresh automation requires a separately authorized batch.
   workflow_dispatch:
-  push:
-    branches: [main]
-  workflow_run:
-    workflows:
-      - GUP Spider Web Quality Gates
-      - Master Trigger Partitioner
-      - Child PR SHA Integrity
-    types: [completed]
 
 permissions:
   actions: write
@@ -23,7 +17,7 @@ concurrency:
 
 jobs:
   guarded-merge:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

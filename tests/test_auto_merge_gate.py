@@ -1,5 +1,5 @@
 import unittest
-from scripts.auto_merge_batch import has_active_workflow_run
+from scripts.auto_merge_batch import has_active_workflow_run, retired_batch_message
 from control_plane.auto_merge_gate import (
     REQUIRED_WORKFLOWS, STATUS_CONTEXTS, evaluate_candidate, latest_status,
     validate_manifest, validate_refreshed_head,
@@ -88,9 +88,27 @@ class AutoMergeGateTests(unittest.TestCase):
             {"status": "ahead", "behind_by": 0},
         ))
 
+    def test_retired_batch_is_an_explicit_no_op(self):
+        manifest = {"schema_version": "1.0.0", "batch_id": "T26-2026-12-19", "status": "RETIRED"}
+        self.assertIn("no merge or check dispatch", retired_batch_message(manifest))
+        self.assertIsNone(retired_batch_message({"status": "ACTIVE"}))
+
+    def test_manifest_rejects_retired_batch_for_execution(self):
+        manifest = {
+            "schema_version": "1.0.0", "batch_id": "T26-2026-12-19", "status": "RETIRED",
+            "owner_batch_authorized": True, "authorized_by": "ABU TAHER",
+            "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB",
+            "target_base": "main", "merge_method": "squash",
+            "required_workflows": list(REQUIRED_WORKFLOWS),
+            "private_repository_data_included": False,
+            "prs": [{"number": i + 1, "branch": "branch-" + str(i), "head_sha": SHA} for i in range(80)],
+        }
+        with self.assertRaisesRegex(ValueError, "not ACTIVE"):
+            validate_manifest(manifest)
+
     def test_manifest_requires_exact_eighty_unique_entries(self):
         manifest = {
-            "schema_version": "1.0.0", "batch_id": "T26-2026-12-19",
+            "schema_version": "1.0.0", "batch_id": "T26-2026-12-19", "status": "ACTIVE",
             "owner_batch_authorized": True, "authorized_by": "ABU TAHER",
             "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB",
             "target_base": "main", "merge_method": "squash",

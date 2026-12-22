@@ -414,5 +414,8 @@
       "branch": "feat/t25-final-handoff-manifest-builder-20261219",
       "head_sha": "69b43a83b7577ee2d28683ce23eb1e87ae396a78"
     }
-  ]
+  ],
+  "status": "RETIRED",
+  "retirement_reason": "Historical T-26 batch retired on 2026-12-22. Its pinned PR set is historical evidence, not standing authorization for future merges. A fresh Owner-authorized batch is required for any new execution.",
+  "retired_on": "2026-12-22"
 }

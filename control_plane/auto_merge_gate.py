@@ -20,6 +20,8 @@ def validate_manifest(manifest):
         raise ValueError("manifest must be an object")
     if manifest.get("schema_version") != "1.0.0" or manifest.get("batch_id") != "T26-2026-12-19":
         raise ValueError("unsupported T-26 manifest identity")
+    if manifest.get("status") != "ACTIVE":
+        raise ValueError("batch is not ACTIVE; retired batches cannot authorize execution")
     if manifest.get("owner_batch_authorized") is not True or manifest.get("authorized_by") != "ABU TAHER":
         raise ValueError("explicit Owner batch authorization is required")
     if manifest.get("repository") != REPOSITORY:

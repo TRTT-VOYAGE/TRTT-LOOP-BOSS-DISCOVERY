@@ -57,6 +57,13 @@ def has_active_workflow_run(runs):
     return any(run.get("status") in ("queued", "in_progress") for run in runs)
 
 
+def retired_batch_message(manifest):
+    """Return a no-op explanation for a deliberately retired historical batch."""
+    if isinstance(manifest, dict) and manifest.get("status") == "RETIRED":
+        return "SKIP: T-26 is retired; historical PRs are preserved and no merge or check dispatch will run."
+    return None
+
+
 def workflow_dispatch_is_active(repo, workflow_file):
     workflow = gh_json(f"repos/{repo}/actions/workflows/{workflow_file}")
     runs = gh_json(
@@ -266,6 +273,10 @@ def main():
         return 0
 
     manifest = json.loads(Path("control_plane/auto_merge_batch.json").read_text(encoding="utf-8"))
+    retirement_message = retired_batch_message(manifest)
+    if retirement_message:
+        print(retirement_message)
+        return 0
     validate_manifest(manifest)
     if repo != manifest["repository"]:
         raise RuntimeError("repository does not match the authorized batch")
