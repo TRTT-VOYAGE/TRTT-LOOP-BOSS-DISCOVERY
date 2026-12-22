@@ -22,7 +22,7 @@ The Mother PR is a governance and integration anchor—not a claim that every co
 - A child PR must not target `main`; it must target this Mother branch.
 - The Mother PR remains open until the Human Owner personally decides otherwise.
 
-**Enforcement truth:** repository metadata observed on 2026-12-22 reports `main` as `protected: false`; the repository Rulesets API returned an empty list. The connected GitHub integration could not read the branch-protection endpoint (403), so no additional protection can be asserted. Therefore the Owner-only rule is currently a project policy, **not yet technically enforced**. Before relying on it as a hard GitHub control, the Owner must configure a repository ruleset/branch protection requiring an approving review from the designated Owner and restricting who may update/merge the Mother integration branch. Do not claim enforcement until the settings are independently verified.
+**Enforcement truth:** repository metadata observed on 2026-12-22 reports both `main` and `mother/loop-boss-owner-controlled-anchor` as `protected: false`; the repository Rulesets API returned an empty list. The connected GitHub integration could not read the branch-protection endpoint (403), so no additional protection can be asserted. Therefore the Owner-only rule is currently a project policy, **not yet technically enforced**. Before relying on it as a hard GitHub control, the Owner must configure a repository ruleset/branch protection requiring an approving review from the designated Owner and restricting who may update/merge the Mother integration branch. Do not claim enforcement until the settings are independently verified.
 
 ## 3. Child PR lineage
 
@@ -77,9 +77,9 @@ Spider Web relationships are evidence-backed. A README link or PR reference does
 |---|---|---|
 | PR #281 historical foundation | PASS | Merged architecture PR; retained as immutable history |
 | Current Mother branch created | PASS | `mother/loop-boss-owner-controlled-anchor` created from current `main` |
-| Mother PR targets `main` | TODO | Set when this proposal is opened |
+| Mother PR targets `main` | PASS | PR #285 is open against `main` |
 | Child PR base convention documented | PASS | All child PRs must target Mother branch |
-| Main branch protection | BLOCKED | GitHub branch metadata reported `protected: false` |
+| Main branch protection | BLOCKED | GitHub branch metadata reported `protected: false` |\n| Mother branch protection | BLOCKED | Mother branch metadata reported `protected: false` |
 | Repository rulesets | BLOCKED | Rulesets API returned an empty list |
 | Owner-only merge technically enforced | BLOCKED | Owner must configure and verify ruleset/branch protection |
 | Runtime child orchestration | NOT TESTED | This is a governance contract, not an active scheduler |
