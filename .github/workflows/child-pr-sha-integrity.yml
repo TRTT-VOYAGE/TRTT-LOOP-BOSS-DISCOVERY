@@ -78,13 +78,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
           PR_NUMBER: ${{ github.event_name == 'pull_request' && github.event.pull_request.number || inputs.pr_number }}
-          EVENT_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
         run: |
-          if [ -n "$EVENT_BASE_SHA" ]; then
-            EXPECTED_BASE_SHA="$EVENT_BASE_SHA"
-          else
-            EXPECTED_BASE_SHA="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq .base.sha)"
-          fi
+          EXPECTED_BASE_SHA="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq .base.sha)"
+          git fetch origin "$EXPECTED_BASE_SHA" --depth=1
           git cat-file -e "${EXPECTED_BASE_SHA}^{commit}"
           echo "sha=$EXPECTED_BASE_SHA" >> "$GITHUB_OUTPUT"
       - name: Set up Python
