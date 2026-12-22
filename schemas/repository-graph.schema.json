@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/blob/main/schemas/repository-graph.schema.json",
+  "$id": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/blob/main/schemas/repository-graph.schema.json",
   "title": "Public Repository Graph Snapshot",
   "type": "object",
   "additionalProperties": false,
