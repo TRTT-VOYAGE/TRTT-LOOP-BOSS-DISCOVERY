@@ -18,6 +18,7 @@ on:
 permissions:
   actions: write
   contents: read
+  pull-requests: read
   statuses: write
 
 concurrency:
@@ -70,9 +71,22 @@ jobs:
       - name: Capture merge candidate SHA
         id: merge
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Fetch current main for merge-parent proof
+      - name: Resolve actual PR base SHA
+        id: base
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-        run: git fetch origin main --depth=1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event_name == 'pull_request' && github.event.pull_request.number || inputs.pr_number }}
+          EVENT_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
+        run: |
+          if [ -n "$EVENT_BASE_SHA" ]; then
+            EXPECTED_BASE_SHA="$EVENT_BASE_SHA"
+          else
+            EXPECTED_BASE_SHA="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq .base.sha)"
+          fi
+          git cat-file -e "${EXPECTED_BASE_SHA}^{commit}"
+          echo "sha=$EXPECTED_BASE_SHA" >> "$GITHUB_OUTPUT"
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -82,9 +96,9 @@ jobs:
       - name: Prove merge candidate parent order
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         env:
+          EXPECTED_BASE_SHA: ${{ steps.base.outputs.sha }}
           EXPECTED_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.expected_head_sha }}
         run: |
-          EXPECTED_BASE_SHA="$(git rev-parse FETCH_HEAD)"
           python tools/child_pr_sha_guard.py merge-parents \
             --expected-base "$EXPECTED_BASE_SHA" \
             --expected-head "$EXPECTED_HEAD_SHA" \
@@ -105,7 +119,7 @@ jobs:
           gh api -X POST "repos/$REPOSITORY/statuses/$MERGE_SHA" \
             -f state=success \
             -f context=diamond-king/child-pr-merge-candidate \
-            -f description="Exact current-main merge candidate, parent order, compile and tests PASS"
+            -f description="Exact PR-base merge candidate, parent order, compile and tests PASS"
 
       - name: Wake T-26 auto-merge controller
         if: always() && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch')
