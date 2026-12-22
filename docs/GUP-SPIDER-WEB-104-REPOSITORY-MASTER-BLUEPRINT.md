@@ -3,7 +3,7 @@
 **Document ID:** `TRTT-GUP-SPIDER-MASTER-001`\
 **Owner / final authority:** ABU TAHER — TRTT-VOYAGE\
 **AI Engineering Partner:** DIAMOND KING\
-**Control-plane / Discovery repository:** `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`\
+**Control-plane / Discovery repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY`\
 **Canonical constitution:** [TheRules](https://github.com/TRTT-VOYAGE/TheRules)\
 **Factory / coordination home:** [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS)\
 **Status:** GUP PLAN-ONLY CONTROLLER IMPLEMENTED — WAITING FOR OWNER REVIEW
