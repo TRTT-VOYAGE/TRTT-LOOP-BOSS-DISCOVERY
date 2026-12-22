@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -13,6 +15,30 @@ from control_plane.control_view import render_control_view_html
 
 class SpiderWebBuildError(ValueError):
     """Raised when local snapshot export paths or inputs are invalid."""
+
+
+def _atomic_write_text(path: Path, content: str) -> None:
+    """Replace one output atomically so readers never observe a partial file."""
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="", dir=path.parent,
+            prefix=f".{path.name}.", suffix=".tmp", delete=False,
+        ) as stream:
+            temporary_path = Path(stream.name)
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary_path, path)
+        temporary_path = None
+    except OSError as exc:
+        raise SpiderWebBuildError(f"could not atomically write {path}: {exc}") from exc
+    finally:
+        if temporary_path is not None:
+            try:
+                temporary_path.unlink(missing_ok=True)
+            except OSError:
+                pass
 
 
 def build_and_export_snapshot(
@@ -47,11 +73,8 @@ def build_and_export_snapshot(
     html = render_control_view_html(result["components"]["control_view"])
     json_text = json.dumps(result, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
-    try:
-        json_path.write_text(json_text, encoding="utf-8")
-        html_path.write_text(html, encoding="utf-8")
-    except OSError as exc:
-        raise SpiderWebBuildError(f"could not write snapshot outputs: {exc}") from exc
+    _atomic_write_text(json_path, json_text)
+    _atomic_write_text(html_path, html)
 
     return {
         "status": result["status"],
