@@ -24,7 +24,7 @@ No network, GitHub API, workflow dispatch, cross-repository write, secret access
 
 ## CI base-identity contract
 
-The merge-candidate SHA guard must compare the first merge parent with the pull request's actual target-branch SHA, not assume `main`. Pull-request runs use the event's `base.sha`; manual dispatch resolves the selected PR's current base SHA from GitHub metadata. The second parent remains pinned to the exact PR head SHA.
+The merge-candidate SHA guard must compare the first merge parent with the pull request's actual target-branch SHA, not assume `main`. The workflow resolves the live PR base SHA from GitHub metadata and fetches that exact commit before comparison; it never silently accepts a stale merge ref. If the target branch advances, a refreshed PR merge candidate is required. The second parent remains pinned to the exact PR head SHA.
 
 ## Evidence
 
