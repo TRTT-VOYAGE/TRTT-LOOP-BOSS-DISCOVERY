@@ -22,6 +22,10 @@ Add a Discovery-local event record, idempotent append contract, predecessor dige
 
 No network, GitHub API, workflow dispatch, cross-repository write, secret access, crawler, deployment, production integration, or automatic status promotion. A SHA-256 chain is tamper-evident only when independently re-verified; it is not immutable storage or authenticated provenance.
 
+## CI base-identity contract
+
+The merge-candidate SHA guard must compare the first merge parent with the pull request's actual target-branch SHA, not assume `main`. Pull-request runs use the event's `base.sha`; manual dispatch resolves the selected PR's current base SHA from GitHub metadata. The second parent remains pinned to the exact PR head SHA.
+
 ## Evidence
 
 - Source implementation, schema, tests and documentation committed: **PASS**.
