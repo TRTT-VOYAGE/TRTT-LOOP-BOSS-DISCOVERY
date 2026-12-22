@@ -8,7 +8,7 @@ import os
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 from control_plane.spider_web_validator import validate_spider_web_snapshot
 from control_plane.control_view import render_control_view_html
@@ -40,6 +40,55 @@ def _atomic_write_text(path: Path, content: str) -> None:
                 temporary_path.unlink(missing_ok=True)
             except OSError:
                 pass
+
+
+def verify_artifact_evidence(
+    evidence: Mapping[str, Any],
+    *,
+    source_registry: str | Path,
+    json_snapshot: str | Path,
+    html_snapshot: str | Path,
+) -> dict[str, Any]:
+    """Independently verify exported file bytes against caller-supplied evidence.
+
+    Paths are supplied by the caller; evidence-provided paths are compared but
+    never opened. This is a local integrity check, not producer authentication.
+    """
+    if not isinstance(evidence, Mapping) or evidence.get("algorithm") != "sha256":
+        raise SpiderWebBuildError("artifact evidence must declare sha256")
+    generated_at = evidence.get("generated_at")
+    if not isinstance(generated_at, str):
+        raise SpiderWebBuildError("generated_at must be a timezone-aware ISO-8601 string")
+    try:
+        timestamp = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise SpiderWebBuildError("generated_at must be a timezone-aware ISO-8601 string") from exc
+    if timestamp.tzinfo is None or timestamp.utcoffset() is None:
+        raise SpiderWebBuildError("generated_at must be a timezone-aware ISO-8601 string")
+
+    expected = {
+        "source_registry": Path(source_registry),
+        "json_snapshot": Path(json_snapshot),
+        "html_snapshot": Path(html_snapshot),
+    }
+    checks: dict[str, Any] = {}
+    for key, path in expected.items():
+        record = evidence.get(key)
+        if not isinstance(record, Mapping):
+            raise SpiderWebBuildError(f"missing {key} evidence")
+        if record.get("path") != str(path):
+            raise SpiderWebBuildError(f"{key} evidence path does not match caller path")
+        try:
+            content = path.read_bytes()
+        except OSError as exc:
+            raise SpiderWebBuildError(f"could not read {key}: {exc}") from exc
+        actual_digest = hashlib.sha256(content).hexdigest()
+        if record.get("bytes") != len(content):
+            raise SpiderWebBuildError(f"{key} byte length mismatch")
+        if record.get("sha256") != actual_digest:
+            raise SpiderWebBuildError(f"{key} SHA-256 mismatch")
+        checks[key] = {"bytes": len(content), "sha256": actual_digest, "valid": True}
+    return {"valid": True, "algorithm": "sha256", "checks": checks}
 
 
 def build_and_export_snapshot(
