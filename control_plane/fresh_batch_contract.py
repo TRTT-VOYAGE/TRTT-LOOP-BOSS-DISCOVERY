@@ -20,7 +20,7 @@ _REPOSITORY = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 _BATCH_ID = re.compile(r"^FRESH-[A-Z0-9][A-Z0-9-]{2,47}$")
 _BRANCH = re.compile(r"^[A-Za-z0-9._/-]{1,120}$")
 _GITHUB_AUTH_REF = re.compile(
-    r"^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/(pull|issues)/[1-9][0-9]*$"
+    r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/(pull|issues)/[1-9][0-9]*$"
 )
 
 
