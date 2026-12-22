@@ -121,5 +121,83 @@ class SpiderWebVerifyCliTests(unittest.TestCase):
                 self.evidence, source_registry=self.registry,
                 json_snapshot=self.snapshot, html_snapshot=self.html,
             )
+
+    def test_rejects_unsupported_evidence_algorithm(self):
+        summary = json.loads(self.evidence.read_text(encoding="utf-8"))
+        evidence = summary["artifact_evidence"]
+        evidence["algorithm"] = "md5"
+        with self.assertRaisesRegex(SpiderWebBuildError, "must declare sha256"):
+            from control_plane.spider_web_build import verify_artifact_evidence
+            verify_artifact_evidence(
+                evidence, source_registry=self.registry,
+                json_snapshot=self.snapshot, html_snapshot=self.html,
+            )
+
+    def test_rejects_naive_generated_at_timestamp(self):
+        summary = json.loads(self.evidence.read_text(encoding="utf-8"))
+        evidence = summary["artifact_evidence"]
+        evidence["generated_at"] = "2026-12-19T03:00:00"
+        with self.assertRaisesRegex(SpiderWebBuildError, "timezone-aware ISO-8601"):
+            from control_plane.spider_web_build import verify_artifact_evidence
+            verify_artifact_evidence(
+                evidence, source_registry=self.registry,
+                json_snapshot=self.snapshot, html_snapshot=self.html,
+            )
+
+    def test_rejects_malformed_generated_at_timestamp(self):
+        summary = json.loads(self.evidence.read_text(encoding="utf-8"))
+        evidence = summary["artifact_evidence"]
+        evidence["generated_at"] = "not-a-timestamp"
+        with self.assertRaisesRegex(SpiderWebBuildError, "timezone-aware ISO-8601"):
+            from control_plane.spider_web_build import verify_artifact_evidence
+            verify_artifact_evidence(
+                evidence, source_registry=self.registry,
+                json_snapshot=self.snapshot, html_snapshot=self.html,
+            )
+
+    def test_rejects_missing_artifact_record(self):
+        summary = json.loads(self.evidence.read_text(encoding="utf-8"))
+        evidence = summary["artifact_evidence"]
+        del evidence["source_registry"]
+        with self.assertRaisesRegex(SpiderWebBuildError, "missing source_registry evidence"):
+            from control_plane.spider_web_build import verify_artifact_evidence
+            verify_artifact_evidence(
+                evidence, source_registry=self.registry,
+                json_snapshot=self.snapshot, html_snapshot=self.html,
+            )
+
+    def test_rejects_evidence_path_substitution_before_opening_path(self):
+        summary = json.loads(self.evidence.read_text(encoding="utf-8"))
+        evidence = summary["artifact_evidence"]
+        evidence["source_registry"]["path"] = str(self.root / "must-not-be-opened.json")
+        with self.assertRaisesRegex(SpiderWebBuildError, "path does not match caller path"):
+            from control_plane.spider_web_build import verify_artifact_evidence
+            verify_artifact_evidence(
+                evidence, source_registry=self.registry,
+                json_snapshot=self.snapshot, html_snapshot=self.html,
+            )
+
+    def test_rejects_byte_length_mismatch(self):
+        summary = json.loads(self.evidence.read_text(encoding="utf-8"))
+        evidence = summary["artifact_evidence"]
+        evidence["source_registry"]["bytes"] += 1
+        with self.assertRaisesRegex(SpiderWebBuildError, "byte length mismatch"):
+            from control_plane.spider_web_build import verify_artifact_evidence
+            verify_artifact_evidence(
+                evidence, source_registry=self.registry,
+                json_snapshot=self.snapshot, html_snapshot=self.html,
+            )
+
+    def test_rejects_sha256_mismatch(self):
+        summary = json.loads(self.evidence.read_text(encoding="utf-8"))
+        evidence = summary["artifact_evidence"]
+        evidence["source_registry"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(SpiderWebBuildError, "SHA-256 mismatch"):
+            from control_plane.spider_web_build import verify_artifact_evidence
+            verify_artifact_evidence(
+                evidence, source_registry=self.registry,
+                json_snapshot=self.snapshot, html_snapshot=self.html,
+            )
+
 if __name__ == "__main__":
     unittest.main()
