@@ -1,5 +1,6 @@
 import json
 import tempfile
+from unittest.mock import patch
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -47,6 +48,17 @@ class SpiderWebBuildTests(unittest.TestCase):
             report = json.loads(json_out.read_text(encoding="utf-8"))
             self.assertEqual(report["mode"], "OFFLINE_PLAN_ONLY")
             self.assertIn("Static public metadata snapshot only", html_out.read_text(encoding="utf-8"))
+
+    def test_atomic_write_preserves_existing_output_when_replace_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "snapshot.json"
+            target.write_text("previous-complete-report", encoding="utf-8")
+            with patch("control_plane.spider_web_build.os.replace", side_effect=OSError("simulated replace failure")):
+                from control_plane.spider_web_build import _atomic_write_text
+                with self.assertRaisesRegex(SpiderWebBuildError, "atomically write"):
+                    _atomic_write_text(target, "new-report")
+            self.assertEqual(target.read_text(encoding="utf-8"), "previous-complete-report")
+            self.assertEqual(list(Path(directory).glob("*.tmp")), [])
 
     def test_rejects_output_overwriting_source(self):
         with tempfile.TemporaryDirectory() as directory:
