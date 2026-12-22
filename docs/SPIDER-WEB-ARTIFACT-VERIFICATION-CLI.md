@@ -68,3 +68,33 @@ error object on standard error. A successful verification reports
 `valid: true` on standard output. These results establish byte-level agreement
 with the supplied evidence only; they do not authenticate the evidence
 producer or establish the truth or freshness of the registry data.
+
+
+## Machine-readable output examples
+
+Successful verification writes a JSON object to standard output. A representative shape is:
+
+```json
+{
+  "algorithm": "sha256",
+  "checks": {
+    "html_snapshot": {"bytes": 4096, "sha256": "<64-character digest>", "valid": true},
+    "json_snapshot": {"bytes": 2048, "sha256": "<64-character digest>", "valid": true},
+    "source_registry": {"bytes": 1024, "sha256": "<64-character digest>", "valid": true}
+  },
+  "valid": true
+}
+```
+
+The byte counts and digest strings above are illustrative placeholders, not evidence from a real export.
+
+For a verification failure, the CLI writes a JSON error object to standard error and exits with code `2`:
+
+```json
+{
+  "error": "json_snapshot SHA-256 mismatch",
+  "valid": false
+}
+```
+
+The exact error text depends on the failed input. Capture standard output, standard error, and the process exit code separately when preserving review evidence. Never convert an error result into a success record by editing the supplied evidence.
