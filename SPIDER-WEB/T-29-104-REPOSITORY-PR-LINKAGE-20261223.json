@@ -1,0 +1,966 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "TRTT-SPIDER-WEB-104-REPO-PR-LINKAGE-20261223",
+  "observed_on": "2026-12-23",
+  "inventory_source": "GitHub search user:TRTT-VOYAGE is:public fork:false pages 1-2",
+  "public_repository_count": 104,
+  "public_repositories_with_open_pr": 104,
+  "private_repository_count": 2,
+  "private_lane": {
+    "status": "SEPARATE_PRIVATE_LANE",
+    "identities_disclosed": false,
+    "technical_onboarding": "NOT_TESTED"
+  },
+  "summary": {
+    "fleet_registry_pr": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/603",
+    "spoke_prs_open": 103,
+    "hub_pr_open": 1,
+    "merged_in_this_batch": 0,
+    "merge_limit_per_batch": 2
+  },
+  "evidence_boundary": {
+    "pr_presence": "VERIFIED_BY_GITHUB_SEARCH_AND_DIRECT_CREATE_RESPONSES",
+    "node_file": "PROPOSED_IN_EACH_PR",
+    "checks": "PENDING_OR_NOT_YET_POLLED_FOR_ALL_104",
+    "technical_runtime_edges": "NOT_TESTED",
+    "production_integration": "NOT_CLAIMED"
+  },
+  "repositories": [
+    {
+      "full_name": "TRTT-VOYAGE/ABU-TAHER",
+      "visibility": "public",
+      "pr_number": 56,
+      "pr_url": "https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/56",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper",
+      "visibility": "public",
+      "pr_number": 6,
+      "pr_url": "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper/pull/6",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier",
+      "visibility": "public",
+      "pr_number": 6,
+      "pr_url": "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier/pull/6",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
+      "visibility": "public",
+      "pr_number": 94,
+      "pr_url": "https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN/pull/94",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DR-DK-AGENT-REGISTRY",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DR-DK-CORE-KERNEL",
+      "visibility": "public",
+      "pr_number": 6,
+      "pr_url": "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/pull/6",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DR-DK-MEMORY-VAULT",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
+      "visibility": "public",
+      "pr_number": 37,
+      "pr_url": "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/37",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Immutable-Audit-Trail-Changelog-Vault",
+      "visibility": "public",
+      "pr_number": 6,
+      "pr_url": "https://github.com/TRTT-VOYAGE/Immutable-Audit-Trail-Changelog-Vault/pull/6",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Mobile-GitHub-Trigger-Console",
+      "visibility": "public",
+      "pr_number": 7,
+      "pr_url": "https://github.com/TRTT-VOYAGE/Mobile-GitHub-Trigger-Console/pull/7",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
+      "visibility": "public",
+      "pr_number": 8,
+      "pr_url": "https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault/pull/8",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Privacy-Ownership-Controls",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/Privacy-Ownership-Controls/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
+      "visibility": "public",
+      "pr_number": 11,
+      "pr_url": "https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub/pull/11",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/THINKING-ROOM---TRTT-VOYAGE",
+      "visibility": "public",
+      "pr_number": 7,
+      "pr_url": "https://github.com/TRTT-VOYAGE/THINKING-ROOM---TRTT-VOYAGE/pull/7",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE",
+      "visibility": "public",
+      "pr_number": 18,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE/pull/18",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE",
+      "visibility": "public",
+      "pr_number": 8,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE/pull/8",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-ASHEN-TOKEN-PROOF",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-ASHEN-TOKEN-PROOF/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-BANGLADESH-PAYMENT-HUB",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-BANGLADESH-PAYMENT-HUB/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-BUSINESS-OS",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-BUSINESS-OS/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-DEALS-HUB",
+      "visibility": "public",
+      "pr_number": 8,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-DEALS-HUB/pull/8",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-EvidenceLedger",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-EvidenceLedger/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-GitHub-Studio",
+      "visibility": "public",
+      "pr_number": 8,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-GitHub-Studio/pull/8",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
+      "visibility": "public",
+      "pr_number": 6,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/pull/6",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "visibility": "public",
+      "pr_number": 644,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/644",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+      "visibility": "public",
+      "pr_number": 58,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/58",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+      "visibility": "public",
+      "pr_number": 603,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/603",
+      "pr_state": "open",
+      "node_manifest": "FLEET_REGISTRY_MATRIX",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
+      "visibility": "public",
+      "pr_number": 8,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK/pull/8",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
+      "visibility": "public",
+      "pr_number": 8,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS/pull/8",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
+      "visibility": "public",
+      "pr_number": 7,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/7",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
+      "visibility": "public",
+      "pr_number": 6,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY/pull/6",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+      "visibility": "public",
+      "pr_number": 10,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE/pull/10",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Python-100",
+      "visibility": "public",
+      "pr_number": 9,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-Python-100/pull/9",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-API-Directory",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-Spider-API-Directory/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-DOM-Parser",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-Spider-DOM-Parser/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-Knowledge-Library",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-Spider-Knowledge-Library/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-Repo-Standards",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-Spider-Repo-Standards/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-SEO-Portal",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-Spider-SEO-Portal/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS",
+      "visibility": "public",
+      "pr_number": 10,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS/pull/10",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK",
+      "visibility": "public",
+      "pr_number": 6,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK/pull/6",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP",
+      "visibility": "public",
+      "pr_number": 13,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP/pull/13",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-AMAZON",
+      "visibility": "public",
+      "pr_number": 7,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AMAZON/pull/7",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-APPS",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-APPS/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-BLOGGER-BACK-UP",
+      "visibility": "public",
+      "pr_number": 9,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-BLOGGER-BACK-UP/pull/9",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-CODE-BACK-UP",
+      "visibility": "public",
+      "pr_number": 3,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CODE-BACK-UP/pull/3",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-CODE-CENTER",
+      "visibility": "public",
+      "pr_number": 3,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CODE-CENTER/pull/3",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-CRM",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CRM/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+      "visibility": "public",
+      "pr_number": 384,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/pull/384",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO",
+      "visibility": "public",
+      "pr_number": 15,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO/pull/15",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING---TRTT-MAGIC-HTML",
+      "visibility": "public",
+      "pr_number": 519,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING---TRTT-MAGIC-HTML/pull/519",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-MEMORY-DIARY",
+      "visibility": "public",
+      "pr_number": 12,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-MEMORY-DIARY/pull/12",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE",
+      "visibility": "public",
+      "pr_number": 3,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE/pull/3",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FOUR",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FOUR/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-THREE",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-THREE/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-TWO",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-TWO/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
+      "visibility": "public",
+      "pr_number": 55,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/pull/55",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-NEWS-BOT-BACKUP-787950",
+      "visibility": "public",
+      "pr_number": 6,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-BOT-BACKUP-787950/pull/6",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION",
+      "visibility": "public",
+      "pr_number": 8,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION/pull/8",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-SOFTWEAR",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-SOFTWEAR/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-Travelpayout",
+      "visibility": "public",
+      "pr_number": 7,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Travelpayout/pull/7",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-VOLT-OS",
+      "visibility": "public",
+      "pr_number": 7,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-VOLT-OS/pull/7",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-WEBSITE",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-WEBSITE/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-animated-computing-machine",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-animated-computing-machine/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-urban-octo-lamp",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-urban-octo-lamp/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "visibility": "public",
+      "pr_number": 258,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/258",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VoyageKit-",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-VoyageKit-/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "visibility": "public",
+      "pr_number": 22,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER/pull/22",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTTVOYAGE",
+      "visibility": "public",
+      "pr_number": 11,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTTVOYAGE/pull/11",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTTcontributions",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTTcontributions/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TheRules",
+      "visibility": "public",
+      "pr_number": 269,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TheRules/pull/269",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
+      "visibility": "public",
+      "pr_number": 6,
+      "pr_url": "https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian/pull/6",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/news-automation",
+      "visibility": "public",
+      "pr_number": 7,
+      "pr_url": "https://github.com/TRTT-VOYAGE/news-automation/pull/7",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/potential-octo-computing-machine",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/potential-octo-computing-machine/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-ai-model-framework",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-ai-model-framework/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-ai-web-crawler-data-extractor",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-ai-web-crawler-data-extractor/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-blogger-publishing-automation",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-blogger-publishing-automation/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-bootstrap-responsive-web-framework",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-bootstrap-responsive-web-framework/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-erp-crm-business-platform",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-erp-crm-business-platform/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-free-api-directory",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-free-api-directory/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-free-programming-books-library",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-free-programming-books-library/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-free-programming-learning-platform",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-free-programming-learning-platform/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-github-gitops-pr-governance",
+      "visibility": "public",
+      "pr_number": 6,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-github-gitops-pr-governance/pull/6",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-gitops-evidence-ledger",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-gitops-evidence-ledger/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-google-search-console-insights",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-google-search-console-insights/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-headless-content-publishing-pipeline",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-headless-content-publishing-pipeline/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-legacy",
+      "visibility": "public",
+      "pr_number": 6,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-legacy/pull/6",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-local-ai-model-runner",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-local-ai-model-runner/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-motherbox-survival",
+      "visibility": "public",
+      "pr_number": 6,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-motherbox-survival/pull/6",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-nextjs-web-application-framework",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-nextjs-web-application-framework/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-proofdesk",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-proofdesk/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-python-django-backend-framework",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-python-django-backend-framework/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-react-ui-component-library",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-react-ui-component-library/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-schema-markup-generator",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-schema-markup-generator/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-seo-technical-audit-engine",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-seo-technical-audit-engine/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-tailwind-css-design-framework",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-tailwind-css-design-framework/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform",
+      "visibility": "public",
+      "pr_number": 4,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform/pull/4",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-text-to-diagram-flowchart-engine",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-text-to-diagram-flowchart-engine/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-travel-affiliate-link-manager",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-travel-affiliate-link-manager/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-website-sitemap-robots-manager",
+      "visibility": "public",
+      "pr_number": 5,
+      "pr_url": "https://github.com/TRTT-VOYAGE/trtt-website-sitemap-robots-manager/pull/5",
+      "pr_state": "open",
+      "node_manifest": "PROPOSED_IN_PR",
+      "technical_edge": "NOT_RUNTIME_TESTED"
+    }
+  ]
+}
