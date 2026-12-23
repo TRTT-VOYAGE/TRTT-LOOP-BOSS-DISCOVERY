@@ -1,0 +1,1084 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_id": "TRTT-SPIDER-WEB-PUBLIC-104-ONBOARDING-20261223",
+  "owner": "TRTT-VOYAGE",
+  "human_owner": "ABU TAHER",
+  "observed_on": "2026-12-23",
+  "source_query": "GitHub repository search: user:TRTT-VOYAGE is:public fork:false; pages 1-2, 100 results per page",
+  "public_repository_count": 104,
+  "private_repository_count": 2,
+  "private_lane": {
+    "status": "SEPARATE_PRIVATE_LANE",
+    "identities_disclosed": false,
+    "technical_onboarding": "NOT_TESTED",
+    "note": "Two private repositories were independently counted by the private search; identities and metadata are intentionally omitted from this public artifact."
+  },
+  "policy": {
+    "append_only": true,
+    "deletion_zero": true,
+    "one_repo_one_node": true,
+    "do_not_open_placeholder_prs": true,
+    "do_not_reduce_or_close_existing_prs": true,
+    "max_merges_per_batch": 2,
+    "owner_review_required": true
+  },
+  "evidence_boundary": {
+    "inventory": "SEARCH_RESULT_VERIFIED",
+    "repository_metadata": "NOT_INDEPENDENTLY_FETCHED_FOR_ALL_104",
+    "readme_scan": "NOT_TESTED_FOR_ALL_104",
+    "source_dependency_edges": "NOT_VERIFIED",
+    "runtime": "NOT_TESTED",
+    "deployment": "NOT_TESTED",
+    "technical_spider_web_linkage": "NOT_YET_ESTABLISHED_FOR_ALL_104"
+  },
+  "status_legend": {
+    "discovery": "REPO_SEARCH_VERIFIED",
+    "spider_web_node": "PLANNED",
+    "metadata_audit": "NOT_TESTED",
+    "readme_audit": "NOT_TESTED",
+    "technical_edges": "NOT_VERIFIED",
+    "repo_specific_pr": "NOT_CREATED"
+  },
+  "repositories": [
+    {
+      "full_name": "TRTT-VOYAGE/ABU-TAHER",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DR-DK-AGENT-REGISTRY",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DR-DK-CORE-KERNEL",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DR-DK-MEMORY-VAULT",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Immutable-Audit-Trail-Changelog-Vault",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Mobile-GitHub-Trigger-Console",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Privacy-Ownership-Controls",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/THINKING-ROOM---TRTT-VOYAGE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-ASHEN-TOKEN-PROOF",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-BANGLADESH-PAYMENT-HUB",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-BUSINESS-OS",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-DEALS-HUB",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-EvidenceLedger",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-GitHub-Studio",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Python-100",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-API-Directory",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-DOM-Parser",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-Knowledge-Library",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-Repo-Standards",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-SEO-Portal",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-AMAZON",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-APPS",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-BLOGGER-BACK-UP",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-CODE-BACK-UP",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-CODE-CENTER",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-CRM",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING---TRTT-MAGIC-HTML",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-MEMORY-DIARY",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FOUR",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-THREE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-TWO",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-NEWS-BOT-BACKUP-787950",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-SOFTWEAR",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-Travelpayout",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-VOLT-OS",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-WEBSITE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-animated-computing-machine",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-urban-octo-lamp",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VoyageKit-",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTTVOYAGE",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTTcontributions",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TheRules",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/news-automation",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/potential-octo-computing-machine",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-ai-model-framework",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-ai-web-crawler-data-extractor",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-blogger-publishing-automation",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-bootstrap-responsive-web-framework",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-erp-crm-business-platform",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-free-api-directory",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-free-programming-books-library",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-free-programming-learning-platform",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-github-gitops-pr-governance",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-gitops-evidence-ledger",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-google-search-console-insights",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-headless-content-publishing-pipeline",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-legacy",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-local-ai-model-runner",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-motherbox-survival",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-nextjs-web-application-framework",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-proofdesk",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-python-django-backend-framework",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-react-ui-component-library",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-schema-markup-generator",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-seo-technical-audit-engine",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-tailwind-css-design-framework",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-text-to-diagram-flowchart-engine",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-travel-affiliate-link-manager",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    },
+    {
+      "full_name": "TRTT-VOYAGE/trtt-website-sitemap-robots-manager",
+      "visibility": "public",
+      "discovery": "REPO_SEARCH_VERIFIED",
+      "spider_web_node": "PLANNED",
+      "metadata_audit": "NOT_TESTED",
+      "readme_audit": "NOT_TESTED",
+      "technical_edges": "NOT_VERIFIED",
+      "repo_specific_pr": "NOT_CREATED"
+    }
+  ]
+}
