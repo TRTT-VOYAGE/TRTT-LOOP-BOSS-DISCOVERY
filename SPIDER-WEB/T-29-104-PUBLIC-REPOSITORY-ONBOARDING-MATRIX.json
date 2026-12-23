@@ -17,10 +17,13 @@
     "append_only": true,
     "deletion_zero": true,
     "one_repo_one_node": true,
-    "do_not_open_placeholder_prs": true,
-    "do_not_reduce_or_close_existing_prs": true,
+    "one_meaningful_task_per_repository_per_promotion": true,
+    "no_placeholder_prs": true,
+    "close_only_stale_duplicate_or_superseded_prs_with_reason": true,
     "max_merges_per_batch": 2,
-    "owner_review_required": true
+    "delegated_routine_merge_allowed": true,
+    "platform_required_reviews_checks_and_branch_protections_mandatory": true,
+    "private_repositories_remain_in_separate_private_lane": true
   },
   "evidence_boundary": {
     "inventory": "SEARCH_RESULT_VERIFIED",
@@ -29,7 +32,9 @@
     "source_dependency_edges": "NOT_VERIFIED",
     "runtime": "NOT_TESTED",
     "deployment": "NOT_TESTED",
-    "technical_spider_web_linkage": "NOT_YET_ESTABLISHED_FOR_ALL_104"
+    "technical_spider_web_linkage": "NOT_YET_ESTABLISHED_FOR_ALL_104",
+    "task_1": "SPIDER_WEB_REPOSITORY_ONBOARDING",
+    "promotion_policy": "DOCUMENTED_IN_SPIDER-WEB/PROMOTION-001-ONE-TASK-PER-REPOSITORY.md"
   },
   "status_legend": {
     "discovery": "REPO_SEARCH_VERIFIED",
