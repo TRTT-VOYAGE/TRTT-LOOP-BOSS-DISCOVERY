@@ -1,6 +1,7 @@
 # Review Record Integrity Audit Checklist
 
 Parent: PR #322 — Evidence Review Record Amendment Protocol
+Parent: PR #323 — Independent Evidence Review Checklist
 
 ## Audit checks
 - [ ] Original record identifier is stable.
@@ -10,6 +11,10 @@ Parent: PR #322 — Evidence Review Record Amendment Protocol
 - [ ] Corrected value has supporting evidence.
 - [ ] Outcome impact is explicit.
 - [ ] Dependent claims were reconsidered where required.
+- [ ] Reviewer independence disclosure is present.
+- [ ] Reviewer inspected the exact evidence artifacts.
+- [ ] Independent conclusion is separately recorded.
+- [ ] Differences from the first review are explained.
 - [ ] Reviewer and UTC time are recorded.
 
 ## Result
