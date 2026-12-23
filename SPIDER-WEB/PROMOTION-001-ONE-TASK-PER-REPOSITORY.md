@@ -3,7 +3,7 @@
 **Owner:** ABU TAHER  
 **Portfolio:** TRTT VOYAGE  
 **Coordinator identity:** Diamond King — named AI collaborator identity used with ChatGPT  
-**Status:** POLICY PROPOSAL — PR review and repository checks pending  
+**Status:** ACTIVE POLICY — merged into the default branch on 2026-12-23  
 **Effective scope:** Public repository onboarding, subject to each repository's own rules and platform controls
 
 ## First task: Spider Web onboarding
