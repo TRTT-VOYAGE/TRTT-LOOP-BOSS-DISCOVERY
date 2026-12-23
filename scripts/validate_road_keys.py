@@ -33,7 +33,7 @@ def validate(payload: dict[str, Any]) -> list[str]:
 
     names: list[str] = []
     keys: list[str] = []
-    open_count = merged_count = documented_count = default_merged = 0
+    open_count = merged_count = documented_count = 0
     root_count = spoke_count = 0
     for index, row in enumerate(rows):
         prefix = f"repositories[{index}]"
@@ -106,11 +106,9 @@ def validate(payload: dict[str, Any]) -> list[str]:
         "merged_registration_prs": merged_count,
         "unconfirmed_registration_prs": 0,
         "route_documented": documented_count,
-        "default_branch_manifests_merged": default_merged,
+        "default_branch_manifests_merged": sum(row.get("node_manifest_default_branch_status") == "MERGED" for row in rows if isinstance(row, dict)),
         "runtime_connectivity_tested": 0,
     }
-    default_merged = sum(row.get("node_manifest_default_branch_status") == "MERGED" for row in rows if isinstance(row, dict))
-    expected_counts["default_branch_manifests_merged"] = default_merged
     if counts != expected_counts:
         errors.append(f"summary counts do not match records: expected {expected_counts}, got {counts}")
     if documented_count != 104:
