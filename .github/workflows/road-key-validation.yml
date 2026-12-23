@@ -1,0 +1,41 @@
+name: Spider Web — 104 Road-Key Validation
+
+on:
+  pull_request:
+    paths:
+      - "SPIDER-WEB/T-38-104-REPOSITORY-ROAD-KEYS-20261223.json"
+      - "scripts/validate_road_keys.py"
+      - "tests/test_road_keys.py"
+      - ".github/workflows/road-key-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "SPIDER-WEB/T-38-104-REPOSITORY-ROAD-KEYS-20261223.json"
+      - "scripts/validate_road_keys.py"
+      - "tests/test_road_keys.py"
+      - ".github/workflows/road-key-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spider-web-road-key-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate 104 Public Road Keys
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate road-key registry
+        run: python scripts/validate_road_keys.py
+      - name: Run road-key regression tests
+        run: python -m unittest discover -s tests -p "test_road_keys.py" -v
