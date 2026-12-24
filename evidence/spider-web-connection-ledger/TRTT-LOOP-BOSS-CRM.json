@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "ledger_id": "TRTT-SPIDER-WEB-CONNECTION-LEDGER",
+  "record_id": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+  "observed_at": "2026-12-24",
+  "inventory_source": {
+    "repository": "TRTT-VOYAGE/TheRules",
+    "path": "registry/public-spider-web-graph.json",
+    "blob_sha": "7825a633dca2c0e6700e89d616192beaf125fc1a",
+    "observed_date": "2026-12-22",
+    "inventory_count": 104,
+    "edge_count": 771,
+    "edge_semantics": "portfolio_reference only; not technical dependencies or runtime integrations"
+  },
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+    "repository_id": 1491620746,
+    "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+    "default_branch": "main",
+    "visibility": "public",
+    "archived": false,
+    "fork": false,
+    "registry_classification": "HUB_ROLE_VERIFIED_FROM_EXISTING_DOCUMENTATION",
+    "registry_project_category": "crm_product",
+    "registry_audit_status": "METADATA_ONLY_NOT_AUDITED",
+    "registry_relationships": {
+      "outgoing_edge_count": 22,
+      "incoming_edge_count": 0,
+      "relationship_types": ["portfolio_reference"]
+    }
+  },
+  "evidence": [
+    {
+      "claim": "Repository identity and public metadata are present in the 104-node inventory.",
+      "status": "VERIFIED",
+      "source_url": "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
+      "source_blob_sha": "7825a633dca2c0e6700e89d616192beaf125fc1a"
+    },
+    {
+      "claim": "The CRM README documents a public Spider Web directory/navigation link and labels the relationship as public navigation and discovery.",
+      "status": "DOCUMENTED",
+      "source_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/blob/main/README.md",
+      "source_blob_sha": "40532a80b6083ce964d2a8dd4aae40778f02b6c8",
+      "limitations": "README documentation is not independent proof of a functioning technical integration."
+    },
+    {
+      "claim": "The CRM README explicitly states technical_dependency=false and says no shared runtime services, shared database, API integration, deployment coupling, or production data exchange is implied.",
+      "status": "VERIFIED_DOCUMENTATION",
+      "source_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/blob/main/README.md",
+      "source_blob_sha": "40532a80b6083ce964d2a8dd4aae40778f02b6c8"
+    },
+    {
+      "claim": "The CRM README describes an independent static front-end with browser-local preview data and says server, authentication, and live business data are not connected.",
+      "status": "VERIFIED_DOCUMENTATION",
+      "source_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/blob/main/README.md",
+      "source_blob_sha": "40532a80b6083ce964d2a8dd4aae40778f02b6c8"
+    }
+  ],
+  "connection_assessment": {
+    "public_navigation_reference": "DOCUMENTED",
+    "portfolio_reference_edges": "PRESENT",
+    "code_dependency": "NOT CONNECTED",
+    "api_integration": "NOT CONNECTED",
+    "shared_database": "NOT CONNECTED",
+    "runtime_integration": "NOT CONNECTED",
+    "deployment_coupling": "NOT CONNECTED",
+    "production_data_exchange": "NOT CONNECTED",
+    "overall_technical_connection": "NOT CONNECTED",
+    "reason": "The inspected repository evidence explicitly describes an independent product and provides no verified technical integration. The 22 graph edges are portfolio_reference edges only."
+  },
+  "verification_limits": [
+    "This is a documentation and metadata audit, not a code audit.",
+    "No API calls, runtime tests, deployment checks, authentication checks, or live data-exchange tests were performed.",
+    "No technical connection is inferred from repository links, names, categories, or portfolio graph edges.",
+    "This record covers only TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM; the other 103 repositories remain unassessed by this ledger."
+  ],
+  "next_action": "Inspect the next repository in the Owner's ordered target list only after this record is reviewed and the current repository evidence is read back."
+}
