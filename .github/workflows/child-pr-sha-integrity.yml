@@ -102,9 +102,9 @@ jobs:
           EXPECTED_BASE_SHA: ${{ steps.base.outputs.sha }}
           EXPECTED_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.expected_head_sha }}
         run: |
-          python tools/child_pr_sha_guard.py merge-parents \\
-            --expected-base "$EXPECTED_BASE_SHA" \\
-            --expected-head "$EXPECTED_HEAD_SHA" \\
+          python tools/child_pr_sha_guard.py merge-parents \
+            --expected-base "$EXPECTED_BASE_SHA" \
+            --expected-head "$EXPECTED_HEAD_SHA" \
             --actual-parents "$(git show -s --format=%P HEAD)"
       - name: Compile Python sources
         run: python -m compileall -q control_plane spider tools tests
@@ -119,9 +119,9 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           MERGE_SHA: ${{ steps.merge.outputs.sha }}
         run: |
-          gh api -X POST "repos/$REPOSITORY/statuses/$MERGE_SHA" \\
-            -f state=success \\
-            -f context=diamond-king/child-pr-merge-candidate \\
+          gh api -X POST "repos/$REPOSITORY/statuses/$MERGE_SHA" \
+            -f state=success \
+            -f context=diamond-king/child-pr-merge-candidate \
             -f description="Exact live-base merge candidate, parent order, compile and tests PASS"
 
       - name: Wake T-26 auto-merge controller
