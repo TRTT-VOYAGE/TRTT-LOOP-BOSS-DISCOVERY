@@ -87,5 +87,14 @@
   ],
   "evidence_status": "DOCUMENTATION_REVIEW_COMPLETE",
   "technical_connection_status": "NOT_VERIFIED",
-  "next_step": "A separate source-level dependency and runtime verification task requires explicit scoped authorization and appropriate evidence; this ledger does not infer a connection."
+  "next_step": "A separate source-level dependency and runtime verification task requires explicit scoped authorization and appropriate evidence; this ledger does not infer a connection.",
+  "pr_validation": {
+    "initial_workflow_run_id": 51618266771,
+    "initial_pr_head_sha": "b128fb324537d31c308616b1ba0fa77697dbcb32",
+    "exact_head_checkout": "PASS",
+    "paired_pr_description_contract": "FAIL",
+    "failure_reason": "The initial PR description omitted an explicit exact-head verification statement. The paired-PR contract failed before tests; exact-head checkout itself passed.",
+    "remediation": "PR description updated to include the exact host repository where required and explicit exact-head verification evidence.",
+    "revalidation_status": "PENDING_NEW_PR_HEAD"
+  }
 }
