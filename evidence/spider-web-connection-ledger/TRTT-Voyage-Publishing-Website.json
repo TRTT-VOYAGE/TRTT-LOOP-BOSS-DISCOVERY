@@ -117,5 +117,14 @@
     "NOT_TESTED": "The relevant live technical behavior was not exercised during this documentation and metadata audit.",
     "NOT_VERIFIED": "Available evidence is insufficient to make an independent technical-connection determination.",
     "scope": "This record assesses only TRTT-VOYAGE/TRTT-Voyage-Publishing-Website."
+  },
+  "pr_validation": {
+    "initial_workflow_run_id": 51621734982,
+    "initial_pr_head_sha": "46135abefbf016a187d6253587f812a2637fe22d",
+    "exact_head_checkout": "PASS",
+    "paired_pr_description_contract": "FAIL",
+    "failure_reason": "The initial PR description omitted the exact PR host repository in Repository and task and an explicit exact-head verification statement. The paired-PR contract failed before tests; exact-head checkout itself passed.",
+    "remediation": "PR description updated to include the exact host repository where required and explicit exact-head verification evidence.",
+    "revalidation_status": "PENDING_NEW_PR_HEAD"
   }
 }
