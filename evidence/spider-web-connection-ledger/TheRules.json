@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "ledger_id": "TRTT-SPIDER-WEB-CONNECTION-LEDGER-THERULES-20261224",
+  "observed_at": "2026-12-24",
+  "task_id": "DKLP-0008",
+  "batch_id": "DKLP-BATCH-1",
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TheRules",
+    "repository_id": 1487013965,
+    "visibility": "public",
+    "default_branch": "main",
+    "archived": false,
+    "fork": false,
+    "project_category": "governance",
+    "hub": "governance",
+    "classification": "HUB_ROLE_VERIFIED_FROM_EXISTING_DOCUMENTATION",
+    "audit_status": "METADATA_ONLY_NOT_AUDITED",
+    "readme_review_status": "REVIEWED_CATEGORY_ONLY_NOT_CODE_AUDITED"
+  },
+  "source_evidence": {
+    "readme": {
+      "path": "README.md",
+      "blob_sha": "55d323f9b2b251a9b4a446fcc319deb1b54b72e5",
+      "observations": [
+        "README identifies TheRules as the canonical TRTT Voyage constitution and governance portal for ownership, policy, privacy, security, GitOps and evidence.",
+        "README describes the repository output as public governance documentation, policies, schemas, tests and evidence records, not a production service.",
+        "README explicitly states public documentation/navigation references only and says no runtime, API, shared-data or deployment dependency is verified by those links.",
+        "The Public Spider Web Connection section explicitly classifies the relationship as public portfolio discovery/navigation only and sets technical_dependency=false.",
+        "README states that the directory link does not assert runtime, API, package, shared-data, deployment or automated workflow integration."
+      ]
+    },
+    "agents": {
+      "path": "AGENTS.md",
+      "blob_sha": "0815fffb2decdc276d5342932b6c7f31c1c822ba",
+      "observations": [
+        "Repository instructions require reading AGENTS.md and relevant project rules before substantive changes.",
+        "TheRules code stack is Vanilla HTML, CSS and JavaScript; code changes require the repository's full Ponytail skill and UI changes require the specified UI/UX skill.",
+        "Instructions require preserving GitHub-enforced reviews/checks and reporting evidence statuses truthfully."
+      ]
+    },
+    "owner_memory": {
+      "path": "docs/OWNER-MEMORY-AND-GITHUB-RULES.md",
+      "blob_sha": "72f8cd3fb9dba0f48105f91cb894c41454cebf0f",
+      "observations": [
+        "TheRules is named the canonical constitution; repository memory says human Owner authority remains final and GitHub-enforced reviews/checks are mandatory.",
+        "The document distinguishes PR opening, merge, deployment and runtime verification as separate outcomes."
+      ]
+    },
+    "portfolio_delegation": {
+      "path": "docs/governance/OWNER-PORTFOLIO-DELEGATION-2026-12-23.md",
+      "blob_sha": "3dc245713c4de18cfce458787330a37b3d193a64",
+      "observations": [
+        "The delegation permits bounded routine PR lifecycle work, subject to GitHub-enforced controls.",
+        "It does not authorize direct default-branch writes, branch deletion, force-push, ruleset changes, releases, deployments or production operations."
+      ]
+    },
+    "spider_web_graph": {
+      "path": "registry/public-spider-web-graph.json",
+      "blob_sha": "7825a633dca2c0e6700e89d616192beaf125fc1a",
+      "observed_date": "2026-12-22",
+      "node_count": 104,
+      "edge_count": 771,
+      "outgoing_edge_count": 0,
+      "incoming_edge_count": 298,
+      "relationship_types_for_this_repository": [
+        "portfolio_reference"
+      ]
+    }
+  },
+  "relationship_assessment": {
+    "public_navigation_reference": "DOCUMENTED",
+    "portfolio_reference_edges": "PRESENT",
+    "owner_documented_technical_dependency": "FALSE",
+    "code_dependency": "NOT_TESTED",
+    "api_integration": "NOT_TESTED",
+    "shared_database": "NOT_TESTED",
+    "runtime_integration": "NOT_TESTED",
+    "deployment_coupling": "NOT_TESTED",
+    "production_data_exchange": "NOT_TESTED",
+    "automated_workflow_integration": "NOT_TESTED",
+    "overall_technical_connection": "NOT_VERIFIED"
+  },
+  "verification_limits": [
+    "This is a bounded documentation, repository-instruction and canonical-registry review; it is not a source-code, configuration, security or runtime audit.",
+    "The 298 incoming graph edges are portfolio_reference edges only; the graph records no outgoing edges for TheRules in the observed 2026-12-22 snapshot.",
+    "The README's technical_dependency=false is an owner-documented classification; this ledger does not independently execute source-level or runtime verification.",
+    "No package imports, API calls, shared database, authentication flow, runtime traffic, deployment coupling, production data exchange, automated cross-repository workflow or live application health was tested.",
+    "The 104-node / 771-edge graph is a dated public-repository snapshot and is not proof of 104 technically connected repositories.",
+    "Tests were not run; this ledger creation did not modify TheRules or any other audited repository.",
+    "No crawler/network execution, manual workflow dispatch, cross-repository write, deployment, release or production action was performed."
+  ],
+  "evidence_status": "DOCUMENTATION_REVIEW_COMPLETE",
+  "technical_connection_status": "NOT_VERIFIED",
+  "next_step": "Any source-level or runtime verification requires a separately scoped task and direct evidence; do not infer technical integration from the README graph or portfolio links."
+}
