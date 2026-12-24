@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "ledger_id": "TRTT-SPIDER-WEB-CONNECTION-LEDGER",
+  "record_id": "TRTT-VOYAGE/ABU-TAHER",
+  "task_id": "DKLP-0008",
+  "batch_id": "DKLP-BATCH-1",
+  "observed_at": "2026-12-24",
+  "inventory_source": {
+    "repository": "TRTT-VOYAGE/TheRules",
+    "path": "registry/public-spider-web-graph.json",
+    "blob_sha": "7825a633dca2c0e6700e89d616192beaf125fc1a",
+    "observed_date": "2026-12-22",
+    "inventory_count": 104,
+    "edge_count": 771,
+    "edge_semantics": "portfolio_reference only; not technical dependencies or runtime integrations"
+  },
+  "repository": {
+    "full_name": "TRTT-VOYAGE/ABU-TAHER",
+    "repository_id": 529331693,
+    "url": "https://github.com/TRTT-VOYAGE/ABU-TAHER",
+    "default_branch": "main",
+    "visibility": "public",
+    "archived": false,
+    "fork": false,
+    "registry_classification": "PROJECT_CATEGORY_VERIFIED_FROM_README",
+    "registry_project_category": "founder_profile",
+    "registry_audit_status": "METADATA_ONLY_NOT_AUDITED",
+    "registry_relationships": {
+      "outgoing_edge_count": 19,
+      "incoming_edge_count": 7,
+      "relationship_types": [
+        "portfolio_reference"
+      ]
+    }
+  },
+  "source_documents": [
+    {
+      "path": "README.md",
+      "blob_sha": "94771fc9e70dba94cfed950650a70c76f9ee0b97",
+      "role": "public Founder profile, ecosystem navigation, Spider Web relationship declaration and privacy/evidence boundaries"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "f965ac4a9fec5e2ffda2658bc549e36849ad2d03",
+      "role": "public-safe factual content, Owner attribution, privacy and scoped PR requirements"
+    },
+    {
+      "path": "docs/OWNER-MEMORY-AND-GITHUB-RULES.md",
+      "blob_sha": "b0cfccc94c98112cf71dba5718278e1f7ce0d16d",
+      "role": "Owner authority, routine PR delegation, approval gates and evidence semantics"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "The public repository identity is present in the canonical 104-node graph and is classified as a founder_profile node.",
+      "status": "VERIFIED",
+      "source_url": "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
+      "source_blob_sha": "7825a633dca2c0e6700e89d616192beaf125fc1a"
+    },
+    {
+      "claim": "The README documents a public Spider Web directory listing for the ABU TAHER public profile and portfolio.",
+      "status": "DOCUMENTED",
+      "source_url": "https://github.com/TRTT-VOYAGE/ABU-TAHER/blob/main/README.md",
+      "source_blob_sha": "94771fc9e70dba94cfed950650a70c76f9ee0b97",
+      "limitations": "README documentation is not independent proof of a functioning technical integration."
+    },
+    {
+      "claim": "The README explicitly classifies the relationship as public portfolio discovery/navigation only and states technical_dependency=false.",
+      "status": "VERIFIED_DOCUMENTATION",
+      "source_url": "https://github.com/TRTT-VOYAGE/ABU-TAHER/blob/main/README.md",
+      "source_blob_sha": "94771fc9e70dba94cfed950650a70c76f9ee0b97"
+    },
+    {
+      "claim": "The README states that directory links do not assert runtime, API, package, shared-data, deployment or automated workflow integration.",
+      "status": "VERIFIED_DOCUMENTATION",
+      "source_url": "https://github.com/TRTT-VOYAGE/ABU-TAHER/blob/main/README.md",
+      "source_blob_sha": "94771fc9e70dba94cfed950650a70c76f9ee0b97"
+    },
+    {
+      "claim": "AGENTS.md requires public-safe factual content, preservation of Founder/Owner attribution, privacy protection and scoped feature branches/PRs.",
+      "status": "VERIFIED_DOCUMENTATION",
+      "source_url": "https://github.com/TRTT-VOYAGE/ABU-TAHER/blob/main/AGENTS.md",
+      "source_blob_sha": "f965ac4a9fec5e2ffda2658bc549e36849ad2d03"
+    },
+    {
+      "claim": "The canonical graph contains 19 outgoing and 7 incoming portfolio_reference edges for this repository.",
+      "status": "VERIFIED",
+      "source_url": "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
+      "source_blob_sha": "7825a633dca2c0e6700e89d616192beaf125fc1a"
+    }
+  ],
+  "connection_assessment": {
+    "public_navigation_reference": "DOCUMENTED",
+    "portfolio_reference_edges": "PRESENT",
+    "owner_documented_technical_dependency": false,
+    "code_dependency": "NOT TESTED",
+    "api_integration": "NOT TESTED",
+    "shared_database": "NOT TESTED",
+    "runtime_integration": "NOT TESTED",
+    "deployment_coupling": "NOT TESTED",
+    "production_data_exchange": "NOT TESTED",
+    "automated_workflow_integration": "NOT TESTED",
+    "overall_technical_connection": "NOT VERIFIED",
+    "reason": "The README explicitly declares public portfolio discovery/navigation only and technical_dependency=false. The graph's 26 incident edges are portfolio_reference edges only. No source-code or runtime integration audit was performed; therefore technical absence is not independently verified."
+  },
+  "verification_limits": [
+    "This is a public metadata and documentation audit, not a source-code, security or runtime audit.",
+    "No package imports, API calls, shared database, authentication, deployment coupling, production data exchange or automated workflow integration was tested.",
+    "No build, unit, browser, security or live service tests were performed.",
+    "No private repository, personal/family/health/contact detail, credential or raw private conversation was accessed or copied into this public evidence record.",
+    "No cross-repository write was performed; the ABU-TAHER repository remains read-only in this task.",
+    "This record covers only TRTT-VOYAGE/ABU-TAHER; other repositories remain outside this record's assessment."
+  ],
+  "next_action": "Reconcile all six Batch 1 repository evidence ledgers, Child PR states and exact validation evidence into the Mother Task Pool without claiming technical integration or batch completion until every record is read back.",
+  "status_semantics": {
+    "DOCUMENTED": "A source repository document explicitly states the public navigation or discovery reference.",
+    "PRESENT": "The canonical public inventory contains portfolio_reference edges; this is not technical connectivity.",
+    "NOT_TESTED": "The relevant live technical behavior was not exercised during this documentation and metadata audit.",
+    "NOT_VERIFIED": "Available evidence is insufficient to make an independent technical-connection determination.",
+    "scope": "This record assesses only TRTT-VOYAGE/ABU-TAHER."
+  }
+}
