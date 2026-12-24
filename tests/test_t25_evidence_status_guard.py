@@ -15,7 +15,7 @@ class TestEvidenceStatusGuard(unittest.TestCase):
             validate_evidence_status("VERIFIED")
 
     def test_non_string_values_are_rejected_with_value_error(self):
-        for value in (None, 1, [], {}, True):
+        for value in (None, 1, [], {}, True, (), set(), frozenset(), b"DISCOVERED"):
             with self.subTest(value=value):
                 with self.assertRaisesRegex(ValueError, "unknown evidence status"):
                     validate_evidence_status(value)
