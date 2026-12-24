@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "ledger_id": "TRTT-SPIDER-WEB-CONNECTION-LEDGER-DISCOVERY-20261224",
+  "observed_at": "2026-12-24",
+  "task_id": "DKLP-0008",
+  "batch_id": "DKLP-BATCH-1",
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+    "repository_id": 1491147427,
+    "visibility": "public",
+    "default_branch": "main",
+    "archived": false,
+    "fork": false,
+    "project_category": "repository_discovery",
+    "hub": "discovery",
+    "classification": "HUB_ROLE_VERIFIED_FROM_EXISTING_DOCUMENTATION",
+    "audit_status": "METADATA_ONLY_NOT_AUDITED",
+    "readme_review_status": "REVIEWED_CATEGORY_ONLY_NOT_CODE_AUDITED"
+  },
+  "source_evidence": {
+    "readme": {
+      "path": "README.md",
+      "blob_sha": "397eac3a8a780782fa15f19589234d28ee8f2cf5",
+      "observations": [
+        "Repository describes itself as a public evidence-led directory for discovering TRTT Voyage repositories.",
+        "Discovery Hub is designated the implementation home for public Spider Web architecture, GUP planning/control-plane artifacts, repository discovery, schemas, validators and related tests.",
+        "README explicitly says public directory links and repository graph edges are not proof of technical dependencies, runtime integrations, code ownership or operational status.",
+        "README states GUP remains PLAN_ONLY and separately gates crawler/network execution, cross-repository writes, deployments, releases and production actions.",
+        "README describes 15 repositories scanned, 84 README hyperlink/raw-asset reference edges, 28 distinct directed pairs, and zero verified API, technical dependency or runtime integration edges."
+      ]
+    },
+    "owner_approved_scope_manifest": {
+      "path": "SPIDER-WEB/pilot-manifest.json",
+      "blob_sha": "e70f6df551311e528ec8aa29e611ebb6f25be3ac",
+      "manifest_id": "TRTT-SPIDER-WEB-OWNER-APPROVED-SCOPE-15-20261221",
+      "scope_count": 15,
+      "discovery_repository_status": "READ_OK",
+      "runtime": "NOT_TESTED",
+      "deployment": "NOT_TESTED",
+      "source_level_dependency_edges": "NOT_VERIFIED",
+      "api_integrations": "NOT_VERIFIED",
+      "tests": "NOT_RUN"
+    },
+    "spider_web_graph": {
+      "path": "registry/public-spider-web-graph.json",
+      "blob_sha": "7825a633dca2c0e6700e89d616192beaf125fc1a",
+      "observed_date": "2026-12-22",
+      "node_count": 104,
+      "edge_count": 771,
+      "relationship_types_for_this_repository": [
+        "portfolio_reference"
+      ],
+      "outgoing_edge_count": 12,
+      "incoming_edge_count": 3
+    },
+    "graph_document": {
+      "path": "SPIDER-WEB/GRAPH.md",
+      "blob_sha": "1b96896a7a99cfeb42272b041a8d3827990d28b0",
+      "scope_count": 15,
+      "readme_reads": "15/15 READ_OK",
+      "portfolio_reference_edges": 84,
+      "distinct_directed_repository_pairs": 28,
+      "verified_api_integration_edges": 0,
+      "verified_technical_dependency_edges": 0,
+      "verified_runtime_integration_edges": 0
+    }
+  },
+  "relationship_assessment": {
+    "public_navigation_reference": "DOCUMENTED",
+    "portfolio_reference_edges": "PRESENT",
+    "code_dependency": "NOT_VERIFIED",
+    "api_integration": "NOT_VERIFIED",
+    "shared_database": "NOT_VERIFIED",
+    "runtime_integration": "NOT_VERIFIED",
+    "deployment_coupling": "NOT_VERIFIED",
+    "production_data_exchange": "NOT_VERIFIED",
+    "overall_technical_connection": "NOT_VERIFIED"
+  },
+  "verification_limits": [
+    "This ledger records a bounded documentation and canonical-registry evidence review, not a source-code or runtime audit.",
+    "The 12 outgoing and 3 incoming graph edges are portfolio_reference relationships only.",
+    "No package imports, source-level dependencies, API calls, shared database, authentication flow, runtime traffic, deployment coupling, production data exchange, live application health or cross-repository workflow execution were tested.",
+    "The 104-node / 771-edge graph is a dated public-repository snapshot; it is not proof of 104 technically connected repositories.",
+    "The 15-repository owner-approved pilot manifest is a separate scope and must not be conflated with the 104-node graph.",
+    "Tests were not run; workflows, if automatically triggered by this PR, must be reported only from exact-head run evidence.",
+    "No cross-repository write, crawler/network execution, manual workflow dispatch, deployment, release or production action was performed."
+  ],
+  "evidence_status": "DOCUMENTATION_REVIEW_COMPLETE",
+  "technical_connection_status": "NOT_VERIFIED",
+  "next_step": "A separate source-level dependency and runtime verification task requires explicit scoped authorization and appropriate evidence; this ledger does not infer a connection.",
+  "pr_validation": {
+    "initial_workflow_run_id": 51618266771,
+    "initial_pr_head_sha": "b128fb324537d31c308616b1ba0fa77697dbcb32",
+    "exact_head_checkout": "PASS",
+    "paired_pr_description_contract": "FAIL",
+    "failure_reason": "The initial PR description omitted an explicit exact-head verification statement. The paired-PR contract failed before tests; exact-head checkout itself passed.",
+    "remediation": "PR description updated to include the exact host repository where required and explicit exact-head verification evidence.",
+    "revalidation_status": "PENDING_NEW_PR_HEAD"
+  }
+}
