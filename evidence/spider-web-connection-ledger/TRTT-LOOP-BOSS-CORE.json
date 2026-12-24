@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "ledger_id": "TRTT-SPIDER-WEB-CONNECTION-LEDGER",
+  "record_id": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+  "observed_at": "2026-12-24",
+  "inventory_source": {
+    "repository": "TRTT-VOYAGE/TheRules",
+    "path": "registry/public-spider-web-graph.json",
+    "blob_sha": "7825a633dca2c0e6700e89d616192beaf125fc1a",
+    "observed_date": "2026-12-22",
+    "inventory_count": 104,
+    "edge_count": 771,
+    "edge_semantics": "portfolio_reference only; not technical dependencies or runtime integrations"
+  },
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+    "repository_id": 1475803227,
+    "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+    "default_branch": "main",
+    "visibility": "public",
+    "archived": false,
+    "fork": false,
+    "registry_classification": "HUB_ROLE_VERIFIED_FROM_EXISTING_DOCUMENTATION",
+    "registry_project_category": "control_plane",
+    "registry_audit_status": "METADATA_ONLY_NOT_AUDITED",
+    "registry_relationships": {
+      "outgoing_edge_count": 7,
+      "incoming_edge_count": 78,
+      "relationship_types": [
+        "portfolio_reference"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "claim": "Repository identity and public metadata are present in the 104-node inventory; node classification is control_plane and hub role factory.",
+      "status": "VERIFIED",
+      "source_url": "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
+      "source_blob_sha": "7825a633dca2c0e6700e89d616192beaf125fc1a"
+    },
+    {
+      "claim": "The current CORE README documents six operational hubs and lists linked repositories, including Publishing, Discovery and Governance; the graph records 85 incoming/outgoing portfolio references.",
+      "status": "DOCUMENTED",
+      "source_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/README.md",
+      "source_blob_sha": "ffe06852aac0ba77ea0a1d98019af87ae3c7ec31",
+      "limitations": "README navigation and organizational descriptions do not establish technical dependency or runtime integration."
+    },
+    {
+      "claim": "The CORE README explicitly states that its GUP readiness training section is a governance blueprint and not evidence that cross-repository automation is implemented; runtime enforcement is NOT TESTED until controls are exercised.",
+      "status": "VERIFIED_DOCUMENTATION",
+      "source_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/README.md",
+      "source_blob_sha": "ffe06852aac0ba77ea0a1d98019af87ae3c7ec31"
+    },
+    {
+      "claim": "The inspected README excerpt contains the six-hub responsibility map and public repository links; no technical integration proof was established by this documentation-only inspection.",
+      "status": "VERIFIED_DOCUMENTATION",
+      "source_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/README.md",
+      "source_blob_sha": "ffe06852aac0ba77ea0a1d98019af87ae3c7ec31"
+    }
+  ],
+  "connection_assessment": {
+    "public_navigation_reference": "DOCUMENTED",
+    "portfolio_reference_edges": "PRESENT",
+    "code_dependency": "NOT CONNECTED",
+    "api_integration": "NOT CONNECTED",
+    "shared_database": "NOT CONNECTED",
+    "runtime_integration": "NOT CONNECTED",
+    "deployment_coupling": "NOT CONNECTED",
+    "production_data_exchange": "NOT CONNECTED",
+    "overall_technical_connection": "NOT CONNECTED",
+    "reason": "The inspected graph contains only portfolio_reference edges. The README describes hub responsibilities and governance blueprint/training but does not provide affirmative code, API, database, runtime, deployment or production data-exchange evidence. No technical connection is inferred."
+  },
+  "verification_limits": [
+    "This is a public metadata and README documentation audit, not a code-level dependency audit.",
+    "No source imports, package dependencies, API calls, database links, runtime tests, deployment checks, authentication checks or live data-exchange tests were performed.",
+    "The 7 outgoing and 78 incoming graph edges are portfolio_reference edges only.",
+    "No cross-repository write or live integration was performed.",
+    "This record covers only TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE; the other four unrecorded Batch 1 repositories remain NOT_ASSESSED."
+  ],
+  "next_action": "Continue Batch 1 with the next repository in the Owner's ordered target list: TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY. Inspect its current default-branch metadata and source documentation before assigning connection statuses.",
+  "status_semantics": {
+    "DOCUMENTED": "A source repository document explicitly states a public navigation or discovery reference.",
+    "PRESENT": "The public inventory contains a portfolio_reference edge; this is not technical connectivity.",
+    "NOT_CONNECTED": "No affirmative technical-connection evidence was established in the inspected sources; do not infer a connection from directory links or portfolio_reference edges.",
+    "NOT_TESTED": "The relevant live technical behavior was not exercised during this documentation and metadata audit.",
+    "scope": "This record assesses only TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE; it makes no claim about the other 103 repositories."
+  }
+}
