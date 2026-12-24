@@ -85,7 +85,7 @@ jobs:
           BASE_REF="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq .base.ref)"
           git check-ref-format "refs/heads/$BASE_REF"
           BASE_LINES="$(git ls-remote --heads origin "refs/heads/$BASE_REF")"
-          EXPECTED_BASE_SHA="$(printf '%s\\n' "$BASE_LINES" | awk 'NF == 2 { if (NR == 1) sha=$1; else exit 1 } END { if (NR != 1 || sha == "") exit 1; print sha }')"
+          EXPECTED_BASE_SHA="$(printf '%s\n' "$BASE_LINES" | awk 'NF == 2 { if (NR == 1) sha=$1; else exit 1 } END { if (NR != 1 || sha == "") exit 1; print sha }')"
           test -n "$EXPECTED_BASE_SHA"
           git fetch origin "$EXPECTED_BASE_SHA" --depth=1
           git cat-file -e "${EXPECTED_BASE_SHA}^{commit}"
