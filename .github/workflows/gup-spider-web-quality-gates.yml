@@ -48,6 +48,13 @@ jobs:
           EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.expected_head_sha }}
         run: python tools/child_pr_sha_guard.py exact --expected "$EXPECTED_SHA" --actual "$(git rev-parse HEAD)"
 
+      - name: Validate paired Promotion PR contract
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          EXPECTED_REPOSITORY: ${{ github.repository }}
+        run: python tools/promotion_pr_contract.py
+
       - name: Compile Python sources
         run: python -m compileall -q control_plane spider tools tests
 
@@ -108,7 +115,7 @@ jobs:
             -f description="Exact PR head compile, unit tests, schemas, public boundary and Bandit PASS"
 
       - name: Wake T-26 auto-merge controller
-        if: always()
+        if: always() && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
