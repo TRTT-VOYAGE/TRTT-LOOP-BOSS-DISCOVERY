@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0.0",
+  "ledger_id": "TRTT-SPIDER-WEB-CONNECTION-LEDGER",
+  "record_id": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+  "task_id": "DKLP-0008",
+  "batch_id": "DKLP-BATCH-1",
+  "observed_at": "2026-12-24",
+  "inventory_source": {
+    "repository": "TRTT-VOYAGE/TheRules",
+    "path": "registry/public-spider-web-graph.json",
+    "blob_sha": "7825a633dca2c0e6700e89d616192beaf125fc1a",
+    "observed_date": "2026-12-22",
+    "inventory_count": 104,
+    "edge_count": 771,
+    "edge_semantics": "portfolio_reference only; not technical dependencies or runtime integrations"
+  },
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+    "repository_id": 1397728099,
+    "url": "https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+    "default_branch": "main",
+    "visibility": "public",
+    "archived": false,
+    "fork": false,
+    "registry_classification": "HUB_ROLE_VERIFIED_FROM_EXISTING_DOCUMENTATION",
+    "registry_project_category": "publishing_platform",
+    "registry_audit_status": "METADATA_ONLY_NOT_AUDITED",
+    "registry_relationships": {
+      "outgoing_edge_count": 5,
+      "incoming_edge_count": 189,
+      "relationship_types": [
+        "portfolio_reference"
+      ]
+    }
+  },
+  "source_documents": [
+    {
+      "path": "README.md",
+      "blob_sha": "9c36dc4ca127d34dac22b82ed7c364e68cffcb15",
+      "role": "publishing hub and public Spider Web navigation declaration"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "047374e27425e4290399dc0e90a769825a109c11",
+      "role": "repository safety, workflow, testing and production boundaries"
+    },
+    {
+      "path": "docs/OWNER-MEMORY-AND-GITHUB-RULES.md",
+      "blob_sha": "3bbaaab8d3cc526c4b93b95c4a50ade57e80d25d",
+      "role": "Owner authority, PR/merge boundaries and evidence semantics"
+    },
+    {
+      "path": "docs/REPOSITORY-MAP.md",
+      "blob_sha": "13babc35440948a76d8daa65c747650afe9ad42a",
+      "role": "multi-surface architecture and validation boundaries"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "The public repository identity is present in the canonical 104-node graph and is classified as the Publishing hub.",
+      "status": "VERIFIED",
+      "source_url": "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
+      "source_blob_sha": "7825a633dca2c0e6700e89d616192beaf125fc1a"
+    },
+    {
+      "claim": "The README documents a public Spider Web directory/navigation link and identifies the relationship as public navigation and discovery.",
+      "status": "DOCUMENTED",
+      "source_url": "https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/blob/main/README.md",
+      "source_blob_sha": "9c36dc4ca127d34dac22b82ed7c364e68cffcb15",
+      "limitations": "README documentation is not independent proof of a functioning technical integration."
+    },
+    {
+      "claim": "The README explicitly records technical_dependency=false and says no runtime, shared-database, API or deployment dependency is verified by the links.",
+      "status": "VERIFIED_DOCUMENTATION",
+      "source_url": "https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/blob/main/README.md",
+      "source_blob_sha": "9c36dc4ca127d34dac22b82ed7c364e68cffcb15"
+    },
+    {
+      "claim": "The repository is a multi-component publishing workspace with static/PWA, Next.js, serverless API, editorial and publishing surfaces; these have separate validation boundaries.",
+      "status": "DOCUMENTED",
+      "source_url": "https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/blob/main/AGENTS.md",
+      "source_blob_sha": "047374e27425e4290399dc0e90a769825a109c11"
+    },
+    {
+      "claim": "The canonical graph contains 5 outgoing and 189 incoming portfolio_reference edges for this repository.",
+      "status": "VERIFIED",
+      "source_url": "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
+      "source_blob_sha": "7825a633dca2c0e6700e89d616192beaf125fc1a"
+    }
+  ],
+  "connection_assessment": {
+    "public_navigation_reference": "DOCUMENTED",
+    "portfolio_reference_edges": "PRESENT",
+    "owner_documented_technical_dependency": false,
+    "code_dependency": "NOT TESTED",
+    "api_integration": "NOT TESTED",
+    "shared_database": "NOT TESTED",
+    "runtime_integration": "NOT TESTED",
+    "deployment_coupling": "NOT TESTED",
+    "production_data_exchange": "NOT TESTED",
+    "automated_workflow_integration": "NOT TESTED",
+    "overall_technical_connection": "NOT VERIFIED",
+    "reason": "The README explicitly describes public navigation/discovery only and sets technical_dependency=false. The graph's 194 incident edges are portfolio_reference edges only. No source-code or runtime integration audit was performed, so technical absence is not independently verified."
+  },
+  "verification_limits": [
+    "This is a public metadata and documentation audit, not a source-code, security or runtime audit.",
+    "No package imports, API calls, shared database, authentication, deployment coupling, production data exchange or automated workflow integration was tested.",
+    "No build, unit test, browser test, deployment check, Blogger publication, Vercel action, DNS change or production operation was performed.",
+    "The repository's separate static, Next.js, serverless API and editorial surfaces were identified from documentation but not independently exercised.",
+    "No cross-repository write was performed; the Publishing Website repository remains read-only in this task.",
+    "This record covers only TRTT-VOYAGE/TRTT-Voyage-Publishing-Website; other repositories remain outside this record's assessment."
+  ],
+  "next_action": "Assess the final Batch 1 priority repository, ABU-TAHER, then reconcile all six repository ledgers into the Mother Task Pool with exact PR and validation evidence.",
+  "status_semantics": {
+    "DOCUMENTED": "A source repository document explicitly states the public navigation or discovery reference.",
+    "PRESENT": "The canonical public inventory contains portfolio_reference edges; this is not technical connectivity.",
+    "NOT_TESTED": "The relevant live technical behavior was not exercised during this documentation and metadata audit.",
+    "NOT_VERIFIED": "Available evidence is insufficient to make an independent technical-connection determination.",
+    "scope": "This record assesses only TRTT-VOYAGE/TRTT-Voyage-Publishing-Website."
+  }
+}
