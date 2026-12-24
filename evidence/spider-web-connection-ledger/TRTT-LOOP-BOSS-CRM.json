@@ -26,7 +26,9 @@
     "registry_relationships": {
       "outgoing_edge_count": 22,
       "incoming_edge_count": 0,
-      "relationship_types": ["portfolio_reference"]
+      "relationship_types": [
+        "portfolio_reference"
+      ]
     }
   },
   "evidence": [
@@ -74,5 +76,12 @@
     "No technical connection is inferred from repository links, names, categories, or portfolio graph edges.",
     "This record covers only TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM; the other 103 repositories remain unassessed by this ledger."
   ],
-  "next_action": "Inspect the next repository in the Owner's ordered target list only after this record is reviewed and the current repository evidence is read back."
+  "next_action": "Inspect the next repository in the Owner's ordered target list only after this record is reviewed and the current repository evidence is read back.",
+  "status_semantics": {
+    "DOCUMENTED": "A source repository document explicitly states the public navigation or discovery reference.",
+    "PRESENT": "The public inventory contains a portfolio_reference edge; this is not technical connectivity.",
+    "NOT CONNECTED": "No affirmative technical-connection evidence was established in the inspected sources; do not infer a connection from directory links or portfolio_reference edges.",
+    "NOT TESTED": "The relevant live technical behavior was not exercised during this documentation and metadata audit.",
+    "scope": "This record assesses only TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM; it makes no claim about the other 103 repositories."
+  }
 }
