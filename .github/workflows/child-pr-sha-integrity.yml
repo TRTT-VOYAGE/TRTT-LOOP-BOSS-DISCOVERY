@@ -71,7 +71,7 @@ jobs:
       - name: Capture merge candidate SHA
         id: merge
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Resolve actual PR base SHA
+      - name: Resolve live PR base branch SHA
         id: base
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         env:
@@ -79,7 +79,14 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           PR_NUMBER: ${{ github.event_name == 'pull_request' && github.event.pull_request.number || inputs.pr_number }}
         run: |
-          EXPECTED_BASE_SHA="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq .base.sha)"
+          # The PR API's .base.sha is a snapshot from the PR event and may lag
+          # behind GitHub's generated merge candidate. Resolve the current base
+          # branch ref, then compare the candidate's ordered parents to that SHA.
+          BASE_REF="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq .base.ref)"
+          git check-ref-format "refs/heads/$BASE_REF"
+          BASE_LINES="$(git ls-remote --heads origin "refs/heads/$BASE_REF")"
+          EXPECTED_BASE_SHA="$(printf '%s\\n' "$BASE_LINES" | awk 'NF == 2 { if (NR == 1) sha=$1; else exit 1 } END { if (NR != 1 || sha == "") exit 1; print sha }')"
+          test -n "$EXPECTED_BASE_SHA"
           git fetch origin "$EXPECTED_BASE_SHA" --depth=1
           git cat-file -e "${EXPECTED_BASE_SHA}^{commit}"
           echo "sha=$EXPECTED_BASE_SHA" >> "$GITHUB_OUTPUT"
@@ -95,9 +102,9 @@ jobs:
           EXPECTED_BASE_SHA: ${{ steps.base.outputs.sha }}
           EXPECTED_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.expected_head_sha }}
         run: |
-          python tools/child_pr_sha_guard.py merge-parents \
-            --expected-base "$EXPECTED_BASE_SHA" \
-            --expected-head "$EXPECTED_HEAD_SHA" \
+          python tools/child_pr_sha_guard.py merge-parents \\
+            --expected-base "$EXPECTED_BASE_SHA" \\
+            --expected-head "$EXPECTED_HEAD_SHA" \\
             --actual-parents "$(git show -s --format=%P HEAD)"
       - name: Compile Python sources
         run: python -m compileall -q control_plane spider tools tests
@@ -112,10 +119,10 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           MERGE_SHA: ${{ steps.merge.outputs.sha }}
         run: |
-          gh api -X POST "repos/$REPOSITORY/statuses/$MERGE_SHA" \
-            -f state=success \
-            -f context=diamond-king/child-pr-merge-candidate \
-            -f description="Exact PR-base merge candidate, parent order, compile and tests PASS"
+          gh api -X POST "repos/$REPOSITORY/statuses/$MERGE_SHA" \\
+            -f state=success \\
+            -f context=diamond-king/child-pr-merge-candidate \\
+            -f description="Exact live-base merge candidate, parent order, compile and tests PASS"
 
       - name: Wake T-26 auto-merge controller
         if: always() && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch')
