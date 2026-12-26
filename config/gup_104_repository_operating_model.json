@@ -2,27 +2,31 @@
   "schema_version": "1.0.0",
   "document_id": "TRTT-GUP-SPIDER-MASTER-001",
   "status": "GUP_PLAN_ONLY_CONTROLLER_IMPLEMENTED",
-  "observed_at_utc": "2026-12-18",
+  "observed_at_utc": "2026-12-26",
   "owner": "TRTT-VOYAGE",
   "inventory": {
     "scope": "Public non-fork repository snapshot only; no non-public inventory or cross-visibility totals are represented in this public operating model.",
     "source_queries": {
       "public_non_fork": "user:TRTT-VOYAGE is:public fork:false"
     },
-    "public_non_fork_count": 89,
+    "public_non_fork_count": 104,
     "public_fork_count": 263,
     "forks_in_operating_portfolio": false,
     "public_registry_path": "config/public_repository_fleet.json#/nodes",
-    "non_public_data_included": false
+    "non_public_data_included": false,
+    "public_non_fork_count_observed_at_utc": "2026-12-26",
+    "public_non_fork_count_source": "Live GitHub search user:TRTT-VOYAGE is:public fork:false; page 1=100, page 2=4; stable IDs cross-checked against TheRules public graph observed 2026-12-22.",
+    "public_fork_count_observed_at_utc": "2026-12-18",
+    "public_fork_count_source": "config/public_fork_repository_index.json; separate dated fork-name index; not the later 332-row fork-lineage ledger."
   },
   "architecture": {
     "governance": "TheRules",
-    "factory": "DR-DK SOVEREIGN AI OS",
-    "discovery_registry": "TRTT-VOYAGE-DISCOVERY-HUB",
+    "factory": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+    "discovery_registry": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
     "owner": "ABU TAHER",
     "ai_engineering_partner": "DIAMOND KING",
     "gup_status": "PLAN_ONLY_CONTROLLER_IMPLEMENTED",
-    "spider_web_status": "PUBLIC_REGISTRY_AND_PLAN_ONLY_TOOLS",
+    "spider_web_status": "PUBLIC_REGISTRY_AND_PLAN_ONLY_TOOLS; 104 public non-fork identities refreshed 2026-12-26; runtime connections NOT VERIFIED.",
     "automation_enabled": false,
     "dispatch_enabled": false,
     "cross_repository_writes_enabled": false,
