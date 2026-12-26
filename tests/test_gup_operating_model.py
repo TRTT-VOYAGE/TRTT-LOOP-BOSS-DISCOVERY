@@ -15,8 +15,11 @@ class GupOperatingModelTests(unittest.TestCase):
 
     def test_inventory_contains_public_scope_only(self):
         inventory = self.model["inventory"]
-        self.assertEqual(inventory["public_non_fork_count"], 89)
+        self.assertEqual(inventory["public_non_fork_count"], 104)
         self.assertEqual(inventory["public_fork_count"], 263)
+        self.assertEqual(inventory["public_non_fork_count_observed_at_utc"], "2026-12-26")
+        self.assertEqual(inventory["public_fork_count_observed_at_utc"], "2026-12-18")
+        self.assertIn("stable IDs cross-checked", inventory["public_non_fork_count_source"])
         self.assertFalse(inventory["forks_in_operating_portfolio"])
         self.assertFalse(inventory["non_public_data_included"])
         self.assertEqual(inventory["source_queries"], {"public_non_fork": "user:TRTT-VOYAGE is:public fork:false"})
