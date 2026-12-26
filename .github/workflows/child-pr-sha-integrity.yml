@@ -16,7 +16,6 @@ on:
         type: string
 
 permissions:
-  actions: write
   contents: read
   pull-requests: read
   statuses: write
@@ -124,9 +123,3 @@ jobs:
             -f context=diamond-king/child-pr-merge-candidate \
             -f description="Exact live-base merge candidate, parent order, compile and tests PASS"
 
-      - name: Wake T-26 auto-merge controller
-        if: always() && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch')
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPOSITORY: ${{ github.repository }}
-        run: gh workflow run diamond-king-auto-merge.yml --repo "$REPOSITORY" --ref main || echo "Controller dispatch is a bootstrap step; default-branch workflow may not yet be updated."
