@@ -1,36 +1,18 @@
-name: DIAMOND KING T26 Auto Merge Controller
+name: RETIRED — DIAMOND KING AUTO MERGE (NO-OP)
 
 on:
-  # Historical T-26 batch is retired. Manual dispatch is retained only for
-  # an auditable no-op; fresh automation requires a separately authorized batch.
+  # Retained only as an auditable retired entry point. This workflow cannot merge.
   workflow_dispatch:
 
 permissions:
-  actions: write
-  contents: write
-  pull-requests: write
-  statuses: write
-
-concurrency:
-  group: t26-auto-merge-${{ github.repository }}
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  guarded-merge:
-    if: github.event_name == 'workflow_dispatch'
+  retired-no-op:
+    name: Retired controller — no merge capability
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - name: Checkout trusted default-branch controller
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: main
-          persist-credentials: false
-
-      - name: Dispatch missing exact-head/current-base proofs or merge
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_EVENT_PATH: ${{ github.event_path }}
-          GITHUB_EVENT_NAME: ${{ github.event_name }}
-        run: python scripts/auto_merge_batch.py
+      - name: Confirm retired state
+        run: |
+          echo "RETIRED: automatic merging is disabled by Owner policy."
+          echo "No repository writes, PR updates, or merge operations are performed."
