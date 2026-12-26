@@ -738,3 +738,15 @@ These are programme goals, not claims that 104 repositories are deployed, that p
 
 This section records the Owner's challenge and its intended direction. It does not silently grant permission for cross-repository writes, workflow execution, tests, deployments, releases, merges or other production actions. Those remain governed by the applicable authorization and repository policy.
 
+## TRTT VOYAGE — Governance & Operations Directory
+
+This directory links the Owner profile, governance source, orchestration core, CRM product, repository discovery, and open-source continuation workspaces. Directory entries are navigation-only; they do not grant permission to access, write, deploy, publish, or merge any linked repository.
+
+- **Owner profile & operations entry point:** [TRTT-VOYAGE/ABU-TAHER](https://github.com/TRTT-VOYAGE/ABU-TAHER)
+- **Governance source of truth:** [TRTT-VOYAGE/TheRules](https://github.com/TRTT-VOYAGE/TheRules)
+- **Orchestration and GitOps core:** [TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE)
+- **CRM product workspace:** [TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM)
+- **Repository discovery and Spider Web:** [TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY)
+- **Open-source continuation and independent builds:** [TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION)
+
+**Operating boundary:** HUMAN LEADS. AI ASSISTS. GITHUB PROVES. NO CHEATING. Draft-only work; every test result must be evidenced. Untested checks stay NOT TESTED. Only the human Owner may merge.
