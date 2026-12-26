@@ -12,12 +12,12 @@ class PublicRepositoryFleetTests(unittest.TestCase):
         self.data = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
 
     def test_public_only_registry_is_valid(self):
-        self.assertEqual(len(self.data["nodes"]), 89)
+        self.assertEqual(len(self.data["nodes"]), 104)
         self.assertNotIn("private_inventory", self.data)
         self.assertNotIn("total_repositories_represented", self.data["summary"])
         self.assertNotIn("total_non_fork_repositories_verified", self.data["summary"])
         self.assertNotIn("total_forks_verified", self.data["summary"])
-        self.assertEqual(self.data["summary"]["public_non_fork_repositories_verified"], 89)
+        self.assertEqual(self.data["summary"]["public_non_fork_repositories_verified"], 104)
         self.assertEqual(validate_registry(self.data), [])
 
     def test_private_inventory_and_opaque_placeholders_are_rejected(self):
@@ -56,9 +56,9 @@ class PublicRepositoryFleetTests(unittest.TestCase):
     def test_onboarding_summary_matches_node_states(self):
         statuses = [node["onboarding_status"] for node in self.data["nodes"]]
         self.assertEqual(statuses.count("PILOT_SELECTED"), 9)
-        self.assertEqual(statuses.count("NOT_STARTED"), 80)
+        self.assertEqual(statuses.count("NOT_STARTED"), 95)
         self.assertEqual(self.data["summary"]["pilot_selected"], 9)
-        self.assertEqual(self.data["summary"]["onboarding_not_started"], 80)
+        self.assertEqual(self.data["summary"]["onboarding_not_started"], 95)
 
     def test_incorrect_onboarding_summary_is_rejected(self):
         self.data["summary"]["onboarding_not_started"] = 343
@@ -90,8 +90,8 @@ class PublicRepositoryFleetTests(unittest.TestCase):
 
     def test_fork_and_non_fork_partition_is_exact(self):
         self.assertEqual(sum(n["fork_status"] == "FORK" for n in self.data["nodes"]), 0)
-        self.assertEqual(sum(n["fork_status"] == "NOT_FORK" for n in self.data["nodes"]), 89)
-        self.assertEqual(self.data["summary"]["public_non_fork_repositories_verified"], 89)
+        self.assertEqual(sum(n["fork_status"] == "NOT_FORK" for n in self.data["nodes"]), 104)
+        self.assertEqual(self.data["summary"]["public_non_fork_repositories_verified"], 104)
 
     def test_forks_are_referenced_in_pr34_not_in_spider_web_fleet(self):
         self.assertEqual(self.data["excluded_fork_index"]["pull_request"], 34)
