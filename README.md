@@ -740,7 +740,7 @@ This section records the Owner's challenge and its intended direction. It does n
 
 ## TRTT VOYAGE — Governance & Operations Directory
 
-This directory links the Owner profile, governance source, orchestration core, CRM product, repository discovery, and open-source continuation workspaces. These are navigation links, not claims of live integration or deployment.
+This directory links the Owner profile, governance source, orchestration core, CRM product, repository discovery, and open-source continuation workspaces. Directory entries are navigation-only; they do not grant permission to access, write, deploy, publish, or merge any linked repository.
 
 - **Owner profile & operations entry point:** [TRTT-VOYAGE/ABU-TAHER](https://github.com/TRTT-VOYAGE/ABU-TAHER)
 - **Governance source of truth:** [TRTT-VOYAGE/TheRules](https://github.com/TRTT-VOYAGE/TheRules)
