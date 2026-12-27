@@ -2,23 +2,14 @@ name: GUP Spider Web Quality Gates
 
 on:
   pull_request:
-  workflow_dispatch:
-    inputs:
-      pr_number:
-        description: Exact batch PR number
-        required: true
-        type: number
-      expected_head_sha:
-        description: Pinned PR head SHA
-        required: true
-        type: string
+    types: [opened]
 
 permissions:
   contents: read
   statuses: write
 
 concurrency:
-  group: gup-spider-quality-${{ github.repository }}-${{ github.event.pull_request.number || inputs.pr_number }}
+  group: gup-spider-quality-${{ github.repository }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
@@ -30,7 +21,7 @@ jobs:
       - name: Checkout immutable PR head
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || format('refs/pull/{0}/head', inputs.pr_number) }}
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -44,7 +35,7 @@ jobs:
 
       - name: Verify exact PR head before checks
         env:
-          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.expected_head_sha }}
+          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha }}
         run: python tools/child_pr_sha_guard.py exact --expected "$EXPECTED_SHA" --actual "$(git rev-parse HEAD)"
 
       - name: Validate paired Promotion PR contract
@@ -67,7 +58,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          EXPECTED_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.expected_head_sha }}
+          EXPECTED_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha }}
         run: |
           if [ "$EVENT_NAME" = "pull_request" ]; then
             BASE_SHA="$EVENT_BASE_SHA"
@@ -81,7 +72,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          EXPECTED_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.expected_head_sha }}
+          EXPECTED_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha }}
         shell: bash
         run: |
           if [ "$EVENT_NAME" = "pull_request" ]; then
@@ -99,14 +90,14 @@ jobs:
 
       - name: Reconfirm immutable PR head after checks
         env:
-          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.expected_head_sha }}
+          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha }}
         run: python tools/child_pr_sha_guard.py exact --expected "$EXPECTED_SHA" --actual "$(git rev-parse HEAD)"
 
       - name: Publish successful exact-head quality status
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
-          HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.expected_head_sha }}
+          HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha }}
         run: |
           gh api -X POST "repos/$REPOSITORY/statuses/$HEAD_SHA" \
             -f state=success \
