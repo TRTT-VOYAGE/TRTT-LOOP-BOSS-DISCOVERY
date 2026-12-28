@@ -4,7 +4,8 @@
 ## 🕸️ Spider Web Hub Map — DISCOVERY HUB
 
 **Hub role:** DISCOVERY HUB.  
-**Recorded Team lanes:** T01 — Discovery · T02 — Graph Engine · T03 — Project Directory · T04 — AI Team Platform.  
+**Recorded Team lanes:** T01 — Discovery · T02 — Graph Engine · T03 — Project Directory · T04 — AI Team Platform.
+**Suggested PNG content:** discovery intake and repository identity → graph integrity and typed relationships → canonical project directory → team-platform routing → evidence return to Mother #682.  
 **PNG asset path (Owner artwork pending):** `assets/brand/spider-web-hub-map.png`
 
 The PNG is not uploaded yet, so this README intentionally contains no broken image embed or placeholder URL. After the Owner adds the PNG at the exact path above, the visual will be embedded here with descriptive alt text and a full-size link.
