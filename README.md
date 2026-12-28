@@ -1,6 +1,23 @@
 # TRTT VOYAGE Discovery Hub
 ---
 
+## 🕸️ Spider Web Hub Map — DISCOVERY HUB
+
+**Hub role:** DISCOVERY HUB.  
+**Recorded Team lanes:** T01 — Discovery · T02 — Graph Engine · T03 — Project Directory · T04 — AI Team Platform.
+**Suggested PNG content:** discovery intake and repository identity → graph integrity and typed relationships → canonical project directory → team-platform routing → evidence return to Mother #682.  
+**PNG asset path (Owner artwork pending):** `assets/brand/spider-web-hub-map.png`
+
+The PNG is not uploaded yet, so this README intentionally contains no broken image embed or placeholder URL. After the Owner adds the PNG at the exact path above, the visual will be embedded here with descriptive alt text and a full-size link.
+
+**Architecture source:** [Master Compounding Spider-Web Structure](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/docs/master-compounding-spider-web-blueprint-20261228/docs/MASTER-COMPOUNDING-SPIDER-WEB-STRUCTURE.md) · [Permanent Mother PR #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682)
+
+> **Truth boundary:** this is a README artwork slot and navigation reference. It does not claim that every repository is currently connected, technically integrated, automated or live.
+
+---
+
+
+
 ## 📜 Continuation Charter — রাজার জন্য
 
 > HUMAN LEADS. AI ASSISTS. GITHUB PROVES.
